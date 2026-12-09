@@ -305,6 +305,9 @@ body[data-view="sp"] .frame::before{content:"";position:sticky;top:0;display:blo
 .mbox .mm{position:relative;aspect-ratio:16/9;background:#1e1e1e;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
 .mbox .mm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .mbox .mm video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.mbox .mm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.ytlink{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--green-d);text-decoration:underline}
+.vempty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:30px 0}
 .mbox .mm .soonmsg{position:relative;text-align:center;font-weight:700}
 .mbox .mm .soonmsg svg{width:46px;height:46px;fill:#fff;opacity:.9;display:block;margin:0 auto 6px}
 .mbox .mb{padding:20px 22px 24px}
@@ -577,6 +580,7 @@ $('#cards').innerHTML = TRAININGS.map((t,i)=>`
   </button>`).join('');
 
 /* ---------- 動画で学ぶ ---------- */
+function renderStaticVideos(){
 $('#vgrid').innerHTML = TRAININGS.map(t=>`
   <div class="vitem ${t.img?'':'phg'}" data-id="${t.id}" data-view="video" role="button" tabindex="0" style="${t.img?'':gradStyle(t)}">
     ${t.img?`<img alt="${t.name}" src="${src(t.img)}">`:`<svg class="i big"><use href="#${t.icon}"/></svg>`}
@@ -584,6 +588,8 @@ $('#vgrid').innerHTML = TRAININGS.map(t=>`
     <span class="vp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
     <div class="vt">${t.name}<small>${t.caption.replace(/<br>/g,' ')}</small></div>
   </div>`).join('');
+}
+renderStaticVideos();
 
 /* ---------- 自主トレ（資料） ---------- */
 $('#pdflist').innerHTML = TRAININGS.map(t=>`
@@ -677,7 +683,7 @@ function openModal(item,view){
   ({choice:viewChoice,video:viewVideo,pdf:viewPdf}[view||'choice'])(item);
   $('#modal').classList.add('open');
 }
-function closeModal(){ $('#modal').classList.remove('open'); const v=$('#mbox video'); if(v)v.pause(); }
+function closeModal(){ $('#modal').classList.remove('open'); const v=$('#mbox video'); if(v)v.pause(); if($('#mbox iframe')) $('#mbox').innerHTML=''; }
 $('#modal').addEventListener('click',e=>{
   if(e.target.id==='modal')return closeModal();
   const b=e.target.closest('[data-act]'); if(!b||!cur)return;
@@ -689,11 +695,12 @@ $('#modal').addEventListener('click',e=>{
   else if(act==='openpdf')openPdf(cur.pdf[+b.dataset.i].url);
   else if(act==='dlpdf')downloadPdf(cur.pdf[+b.dataset.i].url,cur.pdf[+b.dataset.i].title);
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.vitem[data-vid]')){ e.preventDefault(); openVideoItem(e.target.dataset.vid); } });
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pdf]');
   if(p){ const [id,i]=p.dataset.pdf.split(':'); const t=TRAININGS.find(x=>x.id===id); openModal(t,'pdf'); return; }
   const c=e.target.closest('.card,.vitem');
+  if(c&&c.dataset.vid){ openVideoItem(c.dataset.vid); return; }
   if(c){
     const t=TRAININGS.find(x=>x.id===c.dataset.id);
     if(c.classList.contains('card')&&t&&t.id==='sports'){ openPage('sports'); return; }
@@ -814,6 +821,7 @@ async function loadItems(force){
     if(error) throw error;
     ITEMS=data||[];
   }catch(e){ ITEMS=[]; ITEMS_ERR=(e&&e.message)||String(e); }
+  if(!ITEMS_ERR){ try{ renderVideos(); }catch(e){} }
   return ITEMS;
 }
 function storagePath(url){ const k='/'+CONFIG.BUCKET+'/'; const i=(url||'').indexOf(k); return i<0?'':decodeURIComponent(url.slice(i+k.length).split('?')[0]); }
@@ -850,6 +858,36 @@ function renderTexts(){
 renderTexts();
 // 先に見本を表示しておき、保存した内容が読み込めたら入れ替える
 (async()=>{ try{ await loadItems(true); if(!ITEMS_ERR) renderTexts(); }catch(e){} })();
+
+/* ---- トップ「動画で学ぶ」：管理画面で登録した動画を表示（クリックで再生） ---- */
+const videoRows = () => (ITEMS||[]).filter(i=>i.kind==='video' && ytId(i.video_url));
+function renderVideos(){
+  const list=videoRows();
+  if(!list.length){ renderStaticVideos(); return; }     // 登録がまだなら、これまでの「準備中」表示
+  $('#vgrid').innerHTML = list.map(it=>{
+    const th=itemThumb(it);
+    const sub=[PAGES[it.page]&&it.page!=='daily'?PAGES[it.page].label:'', it.category?(['頭','首'].includes(it.category)?'頭・首':it.category==='体幹・腰'?'体幹':it.category):''].filter(Boolean).join('・');
+    return `<div class="vitem ${th?'':'phg'}" data-vid="${it.id}" role="button" tabindex="0" style="${th?'':'--c1:#3f9be0cc;--c2:#3f9be0'}">
+      ${th?`<img loading="lazy" alt="${esc(it.title)}" src="${esc(th)}">`:`<svg class="i big"><use href="#i-play"/></svg>`}
+      <span class="vp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      <div class="vt">${esc(it.title)}${sub?`<small>${esc(sub)}</small>`:''}</div>
+    </div>`;
+  }).join('');
+}
+function openVideoItem(id){
+  const it=videoRows().find(x=>String(x.id)===String(id)); if(!it) return;
+  const vid=ytId(it.video_url);
+  cur={name:it.title,color:'#3f9be0'};                  // モーダルの「閉じる」を使えるように
+  $('#mbox').innerHTML = head(it)+`
+    <div class="mm"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0&playsinline=1" title="${esc(it.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="mb">
+      <span class="tag" style="background:#3f9be0">動画で学ぶ</span>
+      <h3>${esc(it.title)}</h3>
+      <a class="ytlink" href="https://www.youtube.com/watch?v=${encodeURIComponent(vid)}" target="_blank" rel="noopener">YouTubeで開く</a>
+      <div class="note">痛みや違和感があるときは、無理をせず中止して、担当の理学療法士または医師にご相談ください。</div>
+    </div>`;
+  $('#modal').classList.add('open');
+}
 
 /* ---- 公開ページ（目的別・動画・毎日・専門家） ---- */
 function tileHtml(it,showSrc){
