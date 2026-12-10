@@ -43,12 +43,23 @@ body[data-view="sp"] .frame::before{content:"";position:sticky;top:0;display:blo
 }
 
 /* ============ ヘッダー ============ */
+section[id]{scroll-margin-top:64px}
 .hd{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px 4cqw;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #eee6d6}
 .logo{display:flex;align-items:center;gap:10px}
 .logo svg{width:44px;height:44px}
 .logo b{display:block;font-size:24px;letter-spacing:.06em;color:#4a3523;line-height:1.1}
 .logo small{display:block;font-size:11px;color:var(--ink2);letter-spacing:.04em;margin-top:2px}
-.nav{display:flex;gap:26px;margin-left:auto;margin-right:150px}
+.nav{display:flex;gap:26px;margin-left:auto;margin-right:218px}
+@media(min-width:761px) and (max-width:1180px){
+  .hd{gap:12px}
+  .nav{gap:14px}
+  .nav{margin-right:206px}
+  .nav a{font-size:12px;gap:4px}
+  .logo b{font-size:17px;white-space:nowrap}
+  .logo svg{width:36px;height:36px}
+  .logo small{display:none}
+}
+@media(min-width:761px) and (max-width:900px){.viewswitch{display:none}.nav{margin-right:0}}
 .nav a{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#4b3d31;padding:8px 2px;position:relative;white-space:nowrap}
 .nav a:hover{color:var(--green-d)}
 .nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--green);border-radius:2px}
@@ -129,6 +140,50 @@ body[data-view="sp"] .frame::before{content:"";position:sticky;top:0;display:blo
 /* ============ 動画で学ぶ ============ */
 .videos{background:linear-gradient(180deg,#fff,#faf5ea)}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+/* ---- 動画で学ぶ：3つのシリーズ（左右交互） ---- */
+.vrows{display:flex;flex-direction:column;gap:26px}
+.vrow{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;background:#fff;border-radius:18px;padding:24px;box-shadow:0 14px 30px -20px rgba(60,40,10,.5)}
+.vrow.rev .vmedia{order:2}
+.vmedia{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;cursor:pointer;background:#222;box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}
+.vmedia img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.vmedia:hover img{transform:scale(1.05)}
+.vmedia.phg{background:linear-gradient(135deg,var(--c1,#9fd8b4),var(--c2,#3dbb6d))}
+.vmedia.soon{cursor:default;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;letter-spacing:.1em}
+.vmedia::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));pointer-events:none}
+.vmedia .vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;z-index:2;transition:.25s}
+.vmedia:hover .vp{transform:translate(-50%,-50%) scale(1.12)}
+.vmedia .vp svg{width:26px;height:26px;fill:var(--green-d);margin-left:4px}
+.vbody .vno{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--c,#3dbb6d);padding:4px 14px;border-radius:999px}
+.vbody h3{font-size:25px;letter-spacing:.05em;margin:10px 0 4px;line-height:1.35;color:#33281f}
+.vbody .vvt{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.vbody p{font-size:15px;line-height:1.9;white-space:pre-wrap;margin:8px 0 20px;color:var(--ink)}
+.tile[data-vid]{cursor:pointer}
+.vhub{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vhubc{display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border-radius:14px;padding:20px;border-top:6px solid var(--c);box-shadow:0 12px 24px -16px rgba(60,40,10,.5);transition:.25s}
+.vhubc:hover{transform:translateY(-4px)}
+.vhubc b{font-size:18px;letter-spacing:.04em}
+.vhubc small{font-size:12.5px;color:var(--ink2);line-height:1.7}
+.vhubc em{font-style:normal;font-size:12px;font-weight:700;color:var(--c)}
+.vgenre{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.vgenre button{padding:7px 16px;border-radius:999px;border:1.5px solid #bcd0c0;color:var(--ink2);font-weight:700;font-size:13px;background:#fff}
+.vgenre button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 管理画面（動画） */
+.vstab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.vstab button{padding:10px 16px;border-radius:12px;border:2px solid var(--c);color:var(--c);font-weight:700;font-size:13.5px;background:#fff;text-align:left;line-height:1.35}
+.vstab button.on{background:var(--c);color:#fff}
+.vcfg{background:#fff;border:1.5px solid #e3dccb;border-radius:14px;padding:16px;margin-bottom:18px}
+.vcfg .vcp{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.vcfg .vcp img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#ddd}
+.vcfg textarea{width:100%;min-height:90px;font-size:14px;line-height:1.7;padding:10px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit;resize:vertical}
+.vcfg .fld{margin-bottom:12px}
+.vcfg label.lb{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.vcfg select{width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;background:#fff;font-family:inherit;outline:none}
+.vcfg .hint{font-size:12px;color:var(--ink2);line-height:1.7}
+.vcfg .cnt{font-size:11px;color:var(--ink2);text-align:right;margin-top:2px}
+.vcfg .adm-h{font-size:15px}
+.arow select{max-width:170px;font-size:13px;padding:8px;border:1.5px solid #d9cfbd;border-radius:8px;background:#fff}
+.vstar{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#f59a2e;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+
 .vitem{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:16/10;box-shadow:0 12px 26px -14px rgba(0,0,0,.5);background:#222}
 .vitem img{width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:saturate(1.05)}
 .vitem:hover img{transform:scale(1.07)}
@@ -363,6 +418,12 @@ body[data-view="sp"] .frame::before{content:"";position:sticky;top:0;display:blo
   .card .lb{font-size:12px;padding:7px 4px}
   .card .tx{font-size:11px;padding:10px 6px 12px}
   .vgrid{grid-template-columns:1fr 1fr;gap:12px}
+  .vrow{grid-template-columns:1fr;gap:16px;padding:14px}
+  .vrow.rev .vmedia{order:0}
+  .vbody h3{font-size:20px}
+  .vbody p{font-size:14px}
+  .vmedia .vp{width:52px;height:52px}
+  .vhub{grid-template-columns:1fr}
   .vitem .vp{width:40px;height:40px}.vitem .vp svg{width:16px;height:16px}
   .vitem .vt{font-size:11px;left:10px;right:10px;bottom:8px}
   .subhead{font-size:18px;margin:30px 0 12px}
@@ -475,7 +536,7 @@ body[data-view="sp"] .frame::before{content:"";position:sticky;top:0;display:blo
     <!-- 動画で学ぶ -->
     <section class="sec videos" id="videos">
       <div class="sec-head"><div><span class="sec-kicker">＼ 見ながらいっしょに ／</span><h2>動画で学ぶ</h2></div></div>
-      <div class="vgrid" id="vgrid"></div>
+      <div class="vrows" id="vgrid"></div>
       <h3 class="subhead" id="pdfs">自主トレ（資料）</h3>
       <div class="pdflist" id="pdflist"></div>
     </section>
@@ -580,16 +641,7 @@ $('#cards').innerHTML = TRAININGS.map((t,i)=>`
   </button>`).join('');
 
 /* ---------- 動画で学ぶ ---------- */
-function renderStaticVideos(){
-$('#vgrid').innerHTML = TRAININGS.map(t=>`
-  <div class="vitem ${t.img?'':'phg'}" data-id="${t.id}" data-view="video" role="button" tabindex="0" style="${t.img?'':gradStyle(t)}">
-    ${t.img?`<img alt="${t.name}" src="${src(t.img)}">`:`<svg class="i big"><use href="#${t.icon}"/></svg>`}
-    ${t.video?'':'<span class="soon">準備中</span>'}
-    <span class="vp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-    <div class="vt">${t.name}<small>${t.caption.replace(/<br>/g,' ')}</small></div>
-  </div>`).join('');
-}
-renderStaticVideos();
+
 
 /* ---------- 自主トレ（資料） ---------- */
 $('#pdflist').innerHTML = TRAININGS.map(t=>`
@@ -695,12 +747,15 @@ $('#modal').addEventListener('click',e=>{
   else if(act==='openpdf')openPdf(cur.pdf[+b.dataset.i].url);
   else if(act==='dlpdf')downloadPdf(cur.pdf[+b.dataset.i].url,cur.pdf[+b.dataset.i].title);
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.vitem[data-vid]')){ e.preventDefault(); openVideoItem(e.target.dataset.vid); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-vid]')){ e.preventDefault(); openVideoItem(e.target.dataset.vid); } });
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pdf]');
   if(p){ const [id,i]=p.dataset.pdf.split(':'); const t=TRAININGS.find(x=>x.id===id); openModal(t,'pdf'); return; }
-  const c=e.target.closest('.card,.vitem');
+  const vs=e.target.closest('[data-vsec]');
+  if(vs){ openVideoSec(+vs.dataset.vsec, vs.dataset.from); return; }
+  const c=e.target.closest('.card,.vitem,.vmedia,.tile[data-vid]');
   if(c&&c.dataset.vid){ openVideoItem(c.dataset.vid); return; }
+  if(c&&!c.dataset.id) return;
   if(c){
     const t=TRAININGS.find(x=>x.id===c.dataset.id);
     if(c.classList.contains('card')&&t&&t.id==='sports'){ openPage('sports'); return; }
@@ -821,7 +876,7 @@ async function loadItems(force){
     if(error) throw error;
     ITEMS=data||[];
   }catch(e){ ITEMS=[]; ITEMS_ERR=(e&&e.message)||String(e); }
-  if(!ITEMS_ERR){ try{ renderVideos(); }catch(e){} }
+  try{ renderVideos(); }catch(e){}
   return ITEMS;
 }
 function storagePath(url){ const k='/'+CONFIG.BUCKET+'/'; const i=(url||'').indexOf(k); return i<0?'':decodeURIComponent(url.slice(i+k.length).split('?')[0]); }
@@ -861,19 +916,94 @@ renderTexts();
 
 /* ---- トップ「動画で学ぶ」：管理画面で登録した動画を表示（クリックで再生） ---- */
 const videoRows = () => (ITEMS||[]).filter(i=>i.kind==='video' && ytId(i.video_url));
+/* ---- 動画の3シリーズ ----
+   動画の保存：page='video' / kind='video'
+     purpose_type … 'daily'(①) | 'ten'(②) | 'stretch'・'strength'(③のジャンル)
+     category     … ③だけ「上半身・体幹・下半身」
+   シリーズごとの設定（説明文・トップに出す動画）：page='vsec' / kind='text' / sort_order=1〜3
+     body … 説明文 ／ category … トップに出す動画のid                                   */
+const VSEC=[
+  {n:1,no:'①',label:'毎日続けられるシリーズ',color:'#f59a2e',def:'毎日の習慣にしやすい、短くてかんたんなメニューを集めました。'},
+  {n:2,no:'②',label:'10秒だけ運動',          color:'#3f9be0',def:'たった10秒でできる、すきま時間の運動です。'},
+  {n:3,no:'③',label:'筋トレ・ストレッチ',     color:'#3dbb6d',def:'上半身・体幹・下半身に分けて、ストレッチと筋トレを紹介します。'}
+];
+const VPARTS=['上半身','体幹','下半身'];
+const VGENRES=[{key:'stretch',label:'ストレッチ'},{key:'strength',label:'筋トレ'}];
+const vTypeOf=(n,g)=>n===1?'daily':n===2?'ten':g;
+const vsecOf=it=>it.purpose_type==='daily'?1:it.purpose_type==='ten'?2:(it.purpose_type==='stretch'||it.purpose_type==='strength')?3:0;
+const isVideoItem=i=>i.page==='video'&&i.kind==='video';
+const secVideos=n=>(ITEMS||[]).filter(i=>isVideoItem(i)&&vsecOf(i)===n);
+const legacyVideos=()=>(ITEMS||[]).filter(i=>isVideoItem(i)&&!vsecOf(i));
+const vsecRow=n=>(ITEMS||[]).find(i=>i.page==='vsec'&&i.kind==='text'&&i.sort_order===n);
+const vsecDesc=n=>{ const r=vsecRow(n); return (r&&r.body&&r.body.trim())||VSEC[n-1].def; };
+const vsecFeatured=n=>{
+  const list=secVideos(n).filter(i=>ytId(i.video_url)), r=vsecRow(n);
+  return list.find(i=>String(i.id)===String(r&&r.category)) || list[0] || null;   // 未選択（または削除ずみ）なら、いちばん上の動画
+};
+const PLAY_SVG='<span class="vp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
 function renderVideos(){
-  const list=videoRows();
-  if(!list.length){ renderStaticVideos(); return; }     // 登録がまだなら、これまでの「準備中」表示
-  $('#vgrid').innerHTML = list.map(it=>{
-    const th=itemThumb(it);
-    const sub=[PAGES[it.page]&&it.page!=='daily'?PAGES[it.page].label:'', it.category?(['頭','首'].includes(it.category)?'頭・首':it.category==='体幹・腰'?'体幹':it.category):''].filter(Boolean).join('・');
-    return `<div class="vitem ${th?'':'phg'}" data-vid="${it.id}" role="button" tabindex="0" style="${th?'':'--c1:#3f9be0cc;--c2:#3f9be0'}">
-      ${th?`<img loading="lazy" alt="${esc(it.title)}" src="${esc(th)}">`:`<svg class="i big"><use href="#i-play"/></svg>`}
-      <span class="vp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-      <div class="vt">${esc(it.title)}${sub?`<small>${esc(sub)}</small>`:''}</div>
-    </div>`;
+  const box=$('#vgrid'); if(!box) return;
+  box.innerHTML=VSEC.map(S=>{
+    const v=vsecFeatured(S.n), th=v?itemThumb(v):'';
+    const media=v
+      ? `<div class="vmedia ${th?'':'phg'}" data-vid="${v.id}" role="button" tabindex="0" aria-label="${esc(v.title)}を再生" style="--c1:${S.color}cc;--c2:${S.color}">${th?`<img loading="lazy" alt="" src="${esc(th)}">`:''}${PLAY_SVG}</div>`
+      : `<div class="vmedia phg soon" style="--c1:${S.color}cc;--c2:${S.color}">準備中</div>`;
+    const body=`<div class="vbody" style="--c:${S.color}">
+        <span class="vno">${S.no} シリーズ</span>
+        <h3>${esc(S.label)}</h3>
+        ${v?`<div class="vvt">▶ ${esc(v.title)}</div>`:''}
+        <p>${esc(vsecDesc(S.n))}</p>
+        <button class="btn-green" type="button" data-vsec="${S.n}">他の動画もみる<svg class="i"><use href="#i-arrow"/></svg></button>
+      </div>`;
+    return `<div class="vrow ${S.n===2?'rev':''}">${media}${body}</div>`;     // ②だけ、左に説明文・右に動画
   }).join('');
 }
+renderVideos();
+
+/* ---- 「他の動画もみる」の一覧ページ ---- */
+const vtile=it=>{ const th=itemThumb(it);
+  return `<div class="tile" data-vid="${it.id}" role="button" tabindex="0"><div class="th">${th?`<img loading="lazy" alt="" src="${esc(th)}">`:`<svg class="i"><use href="#i-play"/></svg>`}<span class="bg v">▶ 動画</span></div><div class="tt">${esc(it.title)}</div></div>`; };
+const vtiles=(list,empty)=>list.length?`<div class="tiles">${list.map(vtile).join('')}</div>`:`<div class="empty-sub">${empty||'準備中です'}</div>`;
+function showSub(html){ $('#subpage').innerHTML=html; $('#frame').classList.add('sub'); $('#frame').scrollTop=0; window.scrollTo(0,0); }
+function backToVideos(){ closePage(); setTimeout(()=>{ const el=$('#videos'); if(el) el.scrollIntoView({block:'start'}); },60); }
+async function openVideoHub(){
+  showSub(`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>② 動画でわかる</h2></div><p class="sub-lead">見たいシリーズを選んでください。</p><div class="empty-sub">読み込み中…</div>`);
+  $('#subBack').onclick=closePage;
+  await loadItems(true);
+  $('#subpage').innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>② 動画でわかる</h2></div><p class="sub-lead">見たいシリーズを選んでください。</p>
+    <div class="vhub">${VSEC.map(S=>`<button type="button" class="vhubc" data-vsec="${S.n}" data-from="hub" style="--c:${S.color}"><b>${S.no} ${esc(S.label)}</b><small>${esc(vsecDesc(S.n))}</small><em>${secVideos(S.n).length}本の動画</em></button>`).join('')}</div>`;
+  $('#subBack').onclick=closePage;
+}
+let vPartSel='上半身', vGenreSel='all';
+async function openVideoSec(n,from){
+  const S=VSEC[n-1];
+  const backLabel=from==='hub'?'← 動画でわかる':'← 動画で学ぶへもどる';
+  const back=()=>from==='hub'?openVideoHub():backToVideos();
+  showSub(`<div class="sub-top"><button class="sub-back" type="button" id="subBack">${backLabel}</button><h2>${S.no} ${esc(S.label)}</h2></div><div class="empty-sub">読み込み中…</div>`);
+  $('#subBack').onclick=back;
+  await loadItems(true);
+  if(ITEMS_ERR){ $('#subpage').innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">${backLabel}</button></div><div class="empty-sub">準備中です。<br><small>${esc(ITEMS_ERR)}</small></div>`; $('#subBack').onclick=back; return; }
+  const head=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">${backLabel}</button><h2>${S.no} ${esc(S.label)}</h2></div><p class="sub-lead">${esc(vsecDesc(n))}</p>`;
+  const draw=()=>{
+    let body;
+    if(n!==3){
+      body=vtiles(secVideos(n),'このシリーズの動画は準備中です。');
+    }else{
+      const list=secVideos(3).filter(i=>i.category===vPartSel);
+      const tabs=`<div class="purpose-type-switch" style="margin:6px 0 16px">${VPARTS.map(p=>`<button type="button" data-vpart="${p}" class="${vPartSel===p?'on':''}">${p}</button>`).join('')}</div>`;
+      const gen=`<div class="vgenre">${[{key:'all',label:'すべて'},...VGENRES].map(g=>`<button type="button" data-vgenre="${g.key}" class="${vGenreSel===g.key?'on':''}">${g.label}</button>`).join('')}</div>`;
+      const groups=VGENRES.filter(g=>vGenreSel==='all'||vGenreSel===g.key).map(g=>`<div class="sgrp" style="--c:${g.key==='stretch'?'#3dbb6d':'#e8743b'}"><h3>${g.label}</h3>${vtiles(list.filter(i=>i.purpose_type===g.key),'準備中です')}</div>`).join('');
+      body=tabs+gen+groups;
+    }
+    $('#subpage').innerHTML=head+body;
+    $('#subBack').onclick=back;
+    $$('[data-vpart]',$('#subpage')).forEach(b=>b.onclick=()=>{ vPartSel=b.dataset.vpart; draw(); });
+    $$('[data-vgenre]',$('#subpage')).forEach(b=>b.onclick=()=>{ vGenreSel=b.dataset.vgenre; draw(); });
+  };
+  vPartSel='上半身'; vGenreSel='all';
+  draw();
+}
+
 function openVideoItem(id){
   const it=videoRows().find(x=>String(x.id)===String(id)); if(!it) return;
   const vid=ytId(it.video_url);
@@ -901,6 +1031,7 @@ function tileHtml(it,showSrc){
 }
 let publicPurposeType='strength';
 async function openPage(key){
+  if(key==='video') return openVideoHub();
   const isPurpose=key==='purpose'||key==='stretch'||key==='sports';
   const P=isPurpose?PAGES.purpose:PAGES[key]; if(!P) return;
   const initialType=key==='stretch'?'stretch':key==='sports'?'sports':'strength';
@@ -954,7 +1085,7 @@ function closePage(){ $('#frame').classList.remove('sub'); $('#frame').scrollTop
 $$('.feat[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 
 /* ---- 管理画面 ---- */
-const adm={open:false,signed:false,page:'purpose',purposeType:'strength',cat:'頭・首',kind:'pdf',busy:false,msg:'',msgOk:true,img:null,imgInfo:'',title:'',dailyChk:false};
+const adm={open:false,signed:false,page:'purpose',purposeType:'strength',cat:'頭・首',kind:'pdf',busy:false,msg:'',msgOk:true,img:null,imgInfo:'',title:'',dailyChk:false,vsec:1,vpart:'上半身',vgenre:'stretch',vtop:false,url:'',cmsg:null};
 // 種類・部位を切り替えても、入力ずみのタイトルとチェックが消えないようにする
 function admKeepForm(){ const t=$('#fTitle'); if(t) adm.title=t.value; const d=$('#fDaily'); if(d) adm.dailyChk=d.checked; }
 function admConfigured(){ return /^https:\/\//.test(CONFIG.SUPABASE_URL)&&CONFIG.ADMIN_EMAIL&&!CONFIG.ADMIN_EMAIL.startsWith('ここに')&&!CONFIG.SUPABASE_KEY.startsWith('ここに'); }
@@ -1010,8 +1141,15 @@ function admTabsHtml(){
   const all=[...Object.keys(PAGES).map(k=>[k,PAGES[k]]),...Object.keys(TEXTS).map(k=>[k,TEXTS[k]])];
   return all.map(([k,P])=>`<button type="button" data-tab="${k}" class="${adm.page===k?'on':''}">${P.no} ${P.label}</button>`).join('');
 }
+function admMemoHtml(){ return `<div class="aform" style="margin-top:26px"><div class="adm-h" style="margin-top:0">接続テスト（メモを保存）</div>
+    <div class="memo-row"><input type="text" id="memoInput" placeholder="保存したい文字" maxlength="500" autocomplete="off"><button type="button" id="memoSave">保存する</button></div><div class="memo-msg" id="memoMsg"></div></div>`; }
+function admPwHtml(){ return `<div class="aform" style="margin-top:26px"><div class="adm-h" style="margin-top:0">パスワードの変更</div>
+    <div class="fld"><label class="lb">新しいパスワード（8文字以上）</label><input type="password" id="pwNew" autocomplete="new-password" style="width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit"></div>
+    <div class="fld"><label class="lb">もう一度入力</label><input type="password" id="pwNew2" autocomplete="new-password" style="width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit"></div>
+    <button class="btn-main" type="button" id="pwSave">パスワードを変更する</button><div class="adm-msg" id="pwMsg"></div></div>`; }
 function admRender(){
   if(TEXTS[adm.page]) return admRenderText();
+  if(adm.page==='video') return admRenderVideo();
   const P=PAGES[adm.page];
   if(!P.kinds.includes(adm.kind)) adm.kind=P.kinds[0];
   const items=ITEMS||[];
@@ -1040,12 +1178,8 @@ function admRender(){
     ${P.daily?`<div class="fld"><label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><input type="checkbox" id="fDaily" ${adm.dailyChk?'checked':''}>「毎日続けられる」にも載せる（③に表示）</label></div>`:''}
     <button class="btn-main" type="button" id="fSave" ${adm.busy?'disabled':''}>${adm.busy?'保存中…':'保存する'}</button>
     <div class="adm-msg ${adm.msg?(adm.msgOk?'ok':'ng'):''}" id="fMsg">${esc(adm.msg)}</div></div>`;
-  const memo=`<div class="aform" style="margin-top:26px"><div class="adm-h" style="margin-top:0">接続テスト（メモを保存）</div>
-    <div class="memo-row"><input type="text" id="memoInput" placeholder="保存したい文字" maxlength="500" autocomplete="off"><button type="button" id="memoSave">保存する</button></div><div class="memo-msg" id="memoMsg"></div></div>`;
-  const pwCard=`<div class="aform" style="margin-top:26px"><div class="adm-h" style="margin-top:0">パスワードの変更</div>
-    <div class="fld"><label class="lb">新しいパスワード（8文字以上）</label><input type="password" id="pwNew" autocomplete="new-password" style="width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit"></div>
-    <div class="fld"><label class="lb">もう一度入力</label><input type="password" id="pwNew2" autocomplete="new-password" style="width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit"></div>
-    <button class="btn-main" type="button" id="pwSave">パスワードを変更する</button><div class="adm-msg" id="pwMsg"></div></div>`;
+  const memo=admMemoHtml();
+  const pwCard=admPwHtml();
   $('#admBox').innerHTML=`<div class="adm-hd"><b>管理画面</b><button type="button" id="admLogout">ログアウト</button><button type="button" id="admClose">閉じる</button></div>
     <div class="adm-tabs">${admTabsHtml()}</div>
     <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}<div class="adm-grid"><div class="adm-main">${chips}${listHtml}</div><div class="adm-side">${form}${pwCard}${memo}${diagCard()}</div></div></div>`;
@@ -1168,6 +1302,7 @@ create table if not exists tore_items (
   created_at timestamptz not null default now()
 );
 alter table tore_items add column if not exists body text;
+alter table tore_items add column if not exists purpose_type text;
 alter table tore_items enable row level security;
 
 drop policy if exists "誰でも見られる" on tore_items;
@@ -1269,6 +1404,158 @@ async function admDo(fn,okMsg){
   catch(e){ adm.msg='できませんでした：'+((e&&e.message)||e); adm.msgOk=false; }
   admRender();
 }
+
+/* ---- 管理画面：②動画でわかる（3つのシリーズ） ---- */
+const LEGACY_PART={'頭・首':'上半身','頭':'上半身','首':'上半身','上肢':'上半身','体幹・腰':'体幹','下肢':'下半身'};
+function admKeepVForm(){ const t=$('#fTitle'); if(t) adm.title=t.value; const u=$('#fUrl'); if(u) adm.url=u.value; const d=$('#fDaily'); if(d) adm.dailyChk=d.checked; const f=$('#fTop'); if(f) adm.vtop=f.checked; }
+async function admSetVsec(n,p){
+  const sb=getSb(), TB=CONFIG.ITEMS_TABLE, row=vsecRow(n), patch={};
+  if(p.featId!==undefined) patch.category=p.featId==null?null:String(p.featId);
+  if(p.desc!==undefined) patch.body=p.desc;
+  if(row) return sb.from(TB).update(patch).eq('id',row.id);
+  return sb.from(TB).insert({page:'vsec',kind:'text',title:VSEC[n-1].label,category:patch.category||null,body:patch.body||null,sort_order:n,daily:false});
+}
+function admVRows(arr,feat,showMeta){
+  if(!arr.length) return '<div class="empty-sub" style="padding:16px">まだありません</div>';
+  return arr.map(it=>{
+    const th=itemThumb(it), isF=feat&&feat.id===it.id;
+    const meta=showMeta?'・'+(it.purpose_type==='stretch'?'ストレッチ':'筋トレ')+'・'+esc(it.category||''):'';
+    return `<div class="arow">${th?`<img alt="" src="${esc(th)}">`:`<div class="ph">動画</div>`}
+      <div class="nm"><b>${esc(it.title)}${isF?'<span class="vstar">★ トップに表示中</span>':''}</b><small>動画（YouTube）${meta}</small></div>
+      <label><input type="checkbox" data-daily="${it.id}" ${it.daily?'checked':''}>毎日続けられる</label>
+      <div class="acts">${isF?'':`<button class="btn-sub" type="button" data-vfeat="${it.id}">トップに表示</button>`}<button class="btn-sub" type="button" data-rename="${it.id}">題名を変更</button><button class="btn-sub red" type="button" data-del="${it.id}">削除</button></div></div>`;
+  }).join('');
+}
+function admRenderVideo(){
+  const n=adm.vsec, S=VSEC[n-1], list=secVideos(n), feat=vsecFeatured(n), fr=vsecRow(n);
+  const savedOk=!!(fr&&fr.category&&list.some(i=>String(i.id)===String(fr.category)));
+  const tabs=`<div class="vstab">${VSEC.map(x=>`<button type="button" data-vs="${x.n}" class="${n===x.n?'on':''}" style="--c:${x.color}">${x.no} ${esc(x.label)}<br><small style="font-weight:400">${secVideos(x.n).length}本</small></button>`).join('')}</div>`;
+  const opts=`<option value="">おまかせ（いちばん上の動画）</option>`+list.filter(i=>ytId(i.video_url)).map(it=>`<option value="${it.id}" ${savedOk&&String(fr.category)===String(it.id)?'selected':''}>${esc(it.title)}${n===3?'（'+esc(it.category||'')+'・'+(it.purpose_type==='stretch'?'ストレッチ':'筋トレ')+'）':''}</option>`).join('');
+  const cm=adm.cmsg&&adm.cmsg.n===n?`<div class="adm-msg ${adm.cmsg.ok?'ok':'ng'}">${esc(adm.cmsg.text)}</div>`:'<div class="adm-msg"></div>';
+  const desc=fr&&fr.body?fr.body:S.def;
+  const cfg=`<div class="vcfg"><div class="adm-h" style="margin-top:0">トップページに表示する内容（${S.no} ${esc(S.label)}）</div>
+    <div class="hint" style="margin-bottom:12px">トップの「動画で学ぶ」では、${n===2?'<b>左に説明文・右に動画</b>':'<b>左に動画・右に説明文</b>'}で表示され、その下に「他の動画もみる」ボタンが付きます。</div>
+    <div class="vcp">${feat&&itemThumb(feat)?`<img alt="" src="${esc(itemThumb(feat))}">`:''}<div><div style="font-size:12px;color:var(--ink2)">いまトップに出ている動画</div><b>${feat?esc(feat.title):'（動画が未登録です。下から追加してください）'}</b></div></div>
+    <div class="fld"><label class="lb">トップに表示する動画（1つだけ選びます）</label><select id="vFeat">${opts}</select></div>
+    <div class="fld"><label class="lb">説明文</label><textarea id="vDesc" maxlength="300">${esc(desc)}</textarea><div class="cnt"><span id="vCnt">${desc.length}</span> / 300</div></div>
+    <button class="btn-main" type="button" id="vCfgSave">この内容で保存する</button>${cm}</div>`;
+  // 登録ずみの動画
+  let listHtml;
+  if(n===3){
+    const partList=list.filter(i=>i.category===adm.vpart);
+    const chips=`<div class="chips">${VPARTS.map(p=>`<button type="button" data-vpartchip="${p}" class="${adm.vpart===p?'on':''}" style="--c:#3dbb6d">${p}（${list.filter(i=>i.category===p).length}）</button>`).join('')}</div>`;
+    listHtml=chips+VGENRES.map(g=>{ const a=partList.filter(i=>i.purpose_type===g.key); return `<div class="adm-h">${esc(adm.vpart)}・${g.label}（${a.length}件）</div>${admVRows(a,feat,false)}`; }).join('');
+  }else{
+    listHtml=`<div class="adm-h">登録ずみ（${list.length}件）</div>${admVRows(list,feat,false)}`;
+  }
+  // 以前の分け方（部位ごと）で登録した動画
+  const old=legacyVideos();
+  const oldHtml=old.length?`<div class="adm-h" style="margin-top:22px">分類がまだの動画（${old.length}件）</div><div class="adm-note" style="margin-bottom:8px">以前の分け方で登録した動画です。右の「分類する」で移すと、トップと一覧に表示されます。</div>`+old.map(it=>{
+    const th=itemThumb(it);
+    return `<div class="arow">${th?`<img alt="" src="${esc(th)}">`:`<div class="ph">動画</div>`}
+      <div class="nm"><b>${esc(it.title)}</b><small>動画（YouTube）${it.category?'・'+esc(it.category):''}</small></div>
+      <select data-vmove="${it.id}"><option value="">分類する…</option><option value="1">① 毎日続けられるシリーズ</option><option value="2">② 10秒だけ運動</option><option value="3:stretch">③ ストレッチ</option><option value="3:strength">③ 筋トレ</option></select>
+      <div class="acts"><button class="btn-sub" type="button" data-rename="${it.id}">題名を変更</button><button class="btn-sub red" type="button" data-del="${it.id}">削除</button></div></div>`;
+  }).join(''):'';
+  const form=`<div class="aform"><div class="adm-h" style="margin-top:0">動画を追加する（${S.no} ${esc(S.label)}）</div>
+    ${n===3?`<div class="fld"><label class="lb">部位</label><select id="fPart">${VPARTS.map(p=>`<option ${adm.vpart===p?'selected':''}>${p}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lb">ジャンル</label><div class="radio">${VGENRES.map(g=>`<label><input type="radio" name="vgenre" value="${g.key}" ${adm.vgenre===g.key?'checked':''}>${g.label}</label>`).join('')}</div></div>`:''}
+    <div class="fld"><label class="lb">タイトル（自由に書けます）</label><input type="text" id="fTitle" maxlength="80" placeholder="例：椅子に座ってできる肩まわし" value="${esc(adm.title)}"></div>
+    <div class="fld"><label class="lb">YouTubeのURL（限定公開でOK）</label><input type="url" id="fUrl" placeholder="https://youtu.be/xxxxxxxxxxx" value="${esc(adm.url)}"></div>
+    <div class="fld"><label class="lb">画像（なければ、YouTubeの画像を自動で使います）</label><input type="file" id="fImg" accept="image/*"><div class="hint">長いほうを640px以下・JPEGに小さくして保存します。</div><div class="prev" id="fPrev"></div></div>
+    <div class="fld"><label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><input type="checkbox" id="fTop" ${adm.vtop?'checked':''}>保存したら、トップに表示する動画にする</label></div>
+    <div class="fld"><label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><input type="checkbox" id="fDaily" ${adm.dailyChk?'checked':''}>「毎日続けられる」ページにも載せる</label></div>
+    <button class="btn-main" type="button" id="fSave" ${adm.busy?'disabled':''}>${adm.busy?'保存中…':'保存する'}</button>
+    <div class="adm-msg ${adm.msg?(adm.msgOk?'ok':'ng'):''}" id="fMsg">${esc(adm.msg)}</div></div>`;
+  $('#admBox').innerHTML=`<div class="adm-hd"><b>管理画面</b><button type="button" id="admLogout">ログアウト</button><button type="button" id="admClose">閉じる</button></div>
+    <div class="adm-tabs">${admTabsHtml()}</div>
+    <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}
+      <div class="adm-grid"><div class="adm-main">${tabs}${cfg}${listHtml}${oldHtml}</div><div class="adm-side">${form}${admPwHtml()}${admMemoHtml()}${diagCard()}</div></div></div>`;
+  admBindVideo();
+}
+function admBindVideo(){
+  const box=$('#admBox'), n=adm.vsec;
+  $('#admClose').onclick=closeAdmin;
+  const pwb=$('#pwSave'); if(pwb) pwb.onclick=admChangePw;
+  $('#admLogout').onclick=async()=>{ try{await getSb().auth.signOut();}catch(e){} adm.signed=false; admLoginView(); };
+  $$('[data-tab]',box).forEach(b=>b.onclick=()=>{ adm.page=b.dataset.tab; if(PAGES[adm.page]) adm.kind=PAGES[adm.page].kinds[0]; if(adm.page==='purpose'){ adm.purposeType='strength'; adm.cat='頭・首'; } adm.tmsg=null; adm.msg=''; adm.img=null; adm.imgInfo=''; adm.title=''; adm.url=''; adm.dailyChk=false; adm.vtop=false; admRender(); });
+  $$('[data-vs]',box).forEach(b=>b.onclick=()=>{ adm.vsec=+b.dataset.vs; adm.msg=''; adm.cmsg=null; adm.title=''; adm.url=''; adm.img=null; adm.dailyChk=false; adm.vtop=false; admRender(); });
+  $$('[data-vpartchip]',box).forEach(b=>b.onclick=()=>{ admKeepVForm(); adm.vpart=b.dataset.vpartchip; adm.msg=''; admRender(); });
+  const fp=$('#fPart'); if(fp) fp.onchange=()=>{ admKeepVForm(); adm.vpart=fp.value; admRender(); };
+  $$('input[name=vgenre]',box).forEach(r=>r.onchange=()=>{ adm.vgenre=r.value; });
+  const vd=$('#vDesc'); if(vd) vd.addEventListener('input',()=>{ $('#vCnt').textContent=vd.value.length; });
+  $('#vCfgSave').onclick=async()=>{
+    const featV=$('#vFeat').value, desc=$('#vDesc').value.trim().slice(0,300);
+    try{
+      const r=await admSetVsec(n,{featId:featV?+featV:null,desc}); if(r&&r.error) throw r.error;
+      await loadItems(true); adm.cmsg={n,ok:true,text:'保存しました。トップページに反映されます。'};
+    }catch(e){ adm.cmsg={n,ok:false,text:'保存できませんでした：'+((e&&e.message)||e)}; }
+    admRender();
+  };
+  $('#fImg').onchange=async e=>{
+    const f=e.target.files[0]; adm.img=null; $('#fPrev').innerHTML='';
+    if(!f)return;
+    try{ const r=await compressImage(f); adm.img=r; const u=URL.createObjectURL(r.blob);
+      $('#fPrev').innerHTML=`<img alt="" src="${u}"><span>${r.w}×${r.h}px・${Math.round(r.blob.size/1024)}KB（元：${Math.round(f.size/1024)}KB）</span>`;
+    }catch(err){ $('#fPrev').textContent=err.message; }
+  };
+  $('#fSave').onclick=admSaveVideo;
+  const TB=()=>getSb().from(CONFIG.ITEMS_TABLE);
+  $$('[data-daily]',box).forEach(c=>c.onchange=()=>admDo(()=>TB().update({daily:c.checked}).eq('id',+c.dataset.daily),'更新しました'));
+  $$('[data-vfeat]',box).forEach(b=>b.onclick=()=>admDo(()=>admSetVsec(n,{featId:+b.dataset.vfeat}),'トップに表示する動画を変更しました'));
+  $$('[data-vmove]',box).forEach(sel=>sel.onchange=()=>{
+    if(!sel.value) return;
+    const it=ITEMS.find(x=>x.id===+sel.dataset.vmove), [sn,g]=sel.value.split(':'), N=+sn;
+    admDo(()=>TB().update({purpose_type:vTypeOf(N,g),category:N===3?(LEGACY_PART[it.category]||'上半身'):null}).eq('id',it.id),'分類しました');
+  });
+  $$('[data-rename]',box).forEach(b=>b.onclick=()=>{
+    const it=ITEMS.find(x=>x.id===+b.dataset.rename); const t=prompt('新しいタイトル',it.title);
+    if(t&&t.trim()) admDo(()=>TB().update({title:t.trim().slice(0,80)}).eq('id',it.id),'タイトルを変更しました');
+  });
+  $$('[data-del]',box).forEach(b=>b.onclick=()=>{
+    const it=ITEMS.find(x=>x.id===+b.dataset.del); if(!confirm('「'+it.title+'」を削除しますか？'))return;
+    admDo(async()=>{
+      const paths=[storagePath(it.image_url),storagePath(it.pdf_url)].filter(Boolean);
+      if(paths.length){ try{ await getSb().storage.from(CONFIG.BUCKET).remove(paths); }catch(e){} }
+      return TB().delete().eq('id',it.id);
+    },'削除しました');
+  });
+  admBindDiag();
+  const ms=$('#memoSave'); if(ms){ ms.onclick=saveMemo; $('#memoInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); saveMemo(); } }); }
+}
+async function admSaveVideo(){
+  const n=adm.vsec, msg=$('#fMsg'), btn=$('#fSave');
+  const title=$('#fTitle').value.trim(), url=$('#fUrl').value.trim();
+  const fail=m=>{ msg.className='adm-msg ng'; msg.textContent=m; };
+  if(!title) return fail('タイトルを入力してください。');
+  if(!ytId(url)) return fail('YouTubeのURLを入力してください。（例：https://youtu.be/xxxxxxxxxxx）');
+  const part=n===3?$('#fPart').value:null;
+  const genre=n===3?((document.querySelector('input[name=vgenre]:checked')||{}).value||'stretch'):null;
+  const toTop=$('#fTop').checked, daily=$('#fDaily').checked;
+  btn.disabled=true; btn.textContent='保存中…'; msg.className='adm-msg'; msg.textContent='保存しています…';
+  const uploaded=[]; let newId=null;
+  try{
+    let image_url=null;
+    if(adm.img){ image_url=await uploadFile('img',adm.img.blob,'jpg','image/jpeg'); uploaded.push(image_url); }
+    const row={page:'video',category:part,purpose_type:vTypeOf(n,genre),kind:'video',title,image_url,pdf_url:null,video_url:url,daily:!!daily};
+    const {data,error}=await getSb().from(CONFIG.ITEMS_TABLE).insert(row).select('id').single();
+    if(error) throw error;
+    newId=data&&data.id;
+  }catch(e){
+    const paths=uploaded.map(storagePath).filter(Boolean);
+    if(paths.length){ try{ await getSb().storage.from(CONFIG.BUCKET).remove(paths); }catch(_){} }
+    btn.disabled=false; btn.textContent='保存する';
+    return fail('保存できませんでした：'+((e&&e.message)||e));
+  }
+  let note='保存しました';
+  if(toTop&&newId){
+    try{ const r=await admSetVsec(n,{featId:newId}); if(r&&r.error) throw r.error; note='保存しました（トップに表示する動画にしました）'; }
+    catch(e){ note='動画は保存しましたが、トップ表示の設定はできませんでした：'+((e&&e.message)||e); }
+  }
+  if(n===3){ adm.vpart=part; adm.vgenre=genre; }
+  adm.img=null; adm.title=''; adm.url=''; adm.dailyChk=false; adm.vtop=false; adm.msg=note; adm.msgOk=true;
+  await loadItems(true); admRender();
+}
 async function admSave(){
   const P=PAGES[adm.page], msg=$('#fMsg'), btn=$('#fSave');
   const title=$('#fTitle').value.trim();
@@ -1323,18 +1610,28 @@ $('#burger').addEventListener('click',()=>$('#nav').classList.toggle('open'));
 function markActive(id){
   $$('#nav a, #tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
 }
-$$('#nav a, #tabbar a, .cta, .btn-green, .btn-white').forEach(a=>a.addEventListener('click',e=>{
+$$('#nav a, #tabbar a, .logo, .cta, .btn-green, .btn-white').forEach(a=>a.addEventListener('click',e=>{
   const id=(a.getAttribute('href')||'').slice(1);
   const el=id&&document.getElementById(id);
-  if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); markActive(id); $('#nav').classList.remove('open'); }
+  if(!el) return;
+  e.preventDefault(); $('#nav').classList.remove('open');
+  const go=()=>{ el.scrollIntoView({behavior:'smooth',block:'start'}); markActive(id); };
+  // 一覧ページ（資料・動画など）を開いているときは、先にトップへ戻してからスクロールする
+  if($('#frame').classList.contains('sub')){ closeModal(); closePage(); setTimeout(go,60); }
+  else go();
 }));
 const ids=['home','training','videos','column','faq'];
 function onScroll(){
+  if($('#frame').classList.contains('sub')) return;   // 一覧ページを開いている間は、メニューの選択表示を動かさない
   const inFrame=document.body.dataset.view==='sp'&&window.innerWidth>760;
   const base=inFrame?$('#frame').getBoundingClientRect().top:0;
   let cur2='home';
   ids.forEach(id=>{ const el=document.getElementById(id); if(!el)return;
     if(el.getBoundingClientRect().top-base<140)cur2=id; });
+  // いちばん下までスクロールしたら「よくある質問」を選択中にする
+  const fr=$('#frame'), inF=document.body.dataset.view==='sp'&&window.innerWidth>760;
+  const atEnd=inF ? fr.scrollTop+fr.clientHeight>=fr.scrollHeight-4 : window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4;
+  if(atEnd) cur2='faq';
   markActive(cur2);
 }
 window.addEventListener('scroll',onScroll,{passive:true});
