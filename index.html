@@ -222,7 +222,15 @@ section[id]{scroll-margin-top:64px}
 .col{background:#fff;border-radius:10px;padding:22px;box-shadow:0 10px 24px -16px rgba(60,40,10,.4)}
 .col small{color:var(--green-d);font-weight:700;font-size:11px;letter-spacing:.08em}
 .col b{display:block;margin:6px 0;font-size:16px}
-.col p{font-size:13px;color:var(--ink2);white-space:pre-wrap;word-break:break-word;line-height:1.85}
+.col{padding:18px 20px}
+.col b{margin:4px 0 6px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.col p{font-size:13px;color:var(--ink2);white-space:pre-wrap;word-break:break-word;line-height:1.85;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.col .colmore{margin-top:8px;padding:0;background:none;border:0;color:var(--green-d);font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.col .colmore::after{content:"▼";font-size:9px;transition:transform .2s}
+.col .colmore:hover{text-decoration:underline}
+.col.open b{-webkit-line-clamp:unset;display:block;overflow:visible}
+.col.open p{-webkit-line-clamp:unset;display:block;overflow:visible}
+.col.open .colmore::after{transform:rotate(180deg)}
 
 /* ============ よくある質問 ============ */
 .faq details{background:#fff;border-radius:10px;margin-bottom:10px;box-shadow:0 8px 18px -14px rgba(60,40,10,.4);overflow:hidden}
@@ -903,13 +911,28 @@ function renderTexts(){
   // コラム：保存したものがあれば、それだけを表示。なければ「準備中」の見本
   const cols=textRows('column');
   $('#colsBox').innerHTML = cols.length
-    ? cols.map(r=>`<div class="col"><small>${TEXTS.column.slotLabel(r.sort_order)}</small><b>${esc(r.title)}</b><p>${esc(r.body||'')}</p></div>`).join('')
+    ? cols.map(r=>`<div class="col"><small>${TEXTS.column.slotLabel(r.sort_order)}</small><b>${esc(r.title)}</b><p>${esc(r.body||'')}</p><button class="colmore" type="button">続きを見る</button></div>`).join('')
     : [1,2,3].map(n=>`<div class="col"><small>${TEXTS.column.slotLabel(n)}</small><b>${['はじめの一歩は、短い時間から','続けるための、ちいさな工夫','からだのサインに気づくために'][n-1]}</b><p>準備中です。公開までしばらくお待ちください。</p></div>`).join('');
   // 質問：保存したものがあれば、それだけを表示。なければ、初期の3つ
   const qs=textRows('faq');
   const list = qs.length ? qs.map(r=>({q:r.title,a:r.body||''})) : FAQ_DEFAULT;
   $('#faqBox').innerHTML = list.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('');
+  fitCols();
 }
+/* コラム：ふだんは「タイトル＋2行」。切れているものだけ「続きを見る」を出す */
+function fitCols(){
+  $$('#colsBox .col').forEach(c=>{
+    const p=$('p',c), t=$('b',c), btn=$('.colmore',c); if(!p||!btn||c.classList.contains('open')||!p.offsetParent) return;
+    btn.hidden = !(p.scrollHeight>p.clientHeight+1 || t.scrollHeight>t.clientHeight+1);
+  });
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.col .colmore'); if(!b) return;
+  const open=b.closest('.col').classList.toggle('open');
+  b.textContent=open?'閉じる':'続きを見る';
+});
+let _fitT; window.addEventListener('resize',()=>{ clearTimeout(_fitT); _fitT=setTimeout(fitCols,120); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitCols);
 renderTexts();
 // 先に見本を表示しておき、保存した内容が読み込めたら入れ替える
 (async()=>{ try{ await loadItems(true); if(!ITEMS_ERR) renderTexts(); }catch(e){} })();
@@ -1081,7 +1104,7 @@ async function openPage(key){
   box.innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>${P.no} ${P.label}</h2></div><p class="sub-lead">${P.lead}</p>${body}`;
   $('#subBack').onclick=closePage;
 }
-function closePage(){ $('#frame').classList.remove('sub'); $('#frame').scrollTop=0; window.scrollTo(0,0); }
+function closePage(){ setTimeout(()=>{ try{fitCols()}catch(e){} },80); $('#frame').classList.remove('sub'); $('#frame').scrollTop=0; window.scrollTo(0,0); }
 $$('.feat[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 
 /* ---- 管理画面 ---- */
