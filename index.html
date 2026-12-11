@@ -225,6 +225,17 @@ section[id]{scroll-margin-top:64px}
 .col{padding:18px 20px}
 .col b{margin:4px 0 6px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .col p{font-size:13px;color:var(--ink2);white-space:pre-wrap;word-break:break-word;line-height:1.85;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.colarch-wrap{display:flex;justify-content:center;margin-top:22px}
+.colarch-wrap .btn-green{font-size:14px;padding:15px 30px}
+.carch{background:#fff;border:1.5px solid #e3dccb;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.carch .ct{font-weight:700;font-size:15px;line-height:1.5}
+.carch .cb{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:4px 0 10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.carch .cbtn{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.carch .cbtn .lbl{font-size:12px;color:var(--ink2);font-weight:700;margin-left:6px}
+.carch input[type=text],.carch textarea{width:100%;font-size:14px;padding:9px 11px;border:1.5px solid #d9cfbd;border-radius:9px;font-family:inherit;margin-bottom:8px}
+.carch textarea{min-height:120px;line-height:1.7;resize:vertical}
+.cmove{background:#fff8ec;border:1.5px solid #f3d9a6;border-radius:12px;padding:14px 16px;margin:0 0 16px;max-width:780px}
+.cmove p{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:0 0 10px}
 .col .colmore{margin-top:8px;padding:0;background:none;border:0;color:var(--green-d);font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .col .colmore::after{content:"▼";font-size:9px;transition:transform .2s}
 .col .colmore:hover{text-decoration:underline}
@@ -559,6 +570,7 @@ section[id]{scroll-margin-top:64px}
     <section class="sec" id="columns">
       <div class="sec-head"><div><span class="sec-kicker">＼ 知って、続ける ／</span><h2>コラム</h2></div></div>
       <div class="cols" id="colsBox"></div>
+      <div class="colarch-wrap"><button class="btn-green" type="button" data-colarch>知って得するコラム集を見る！<svg class="i"><use href="#i-arrow"/></svg></button></div>
     </section>
 
     <!-- よくある質問 -->
@@ -759,6 +771,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); if((e
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pdf]');
   if(p){ const [id,i]=p.dataset.pdf.split(':'); const t=TRAININGS.find(x=>x.id===id); openModal(t,'pdf'); return; }
+  if(e.target.closest('[data-colarch]')){ openColumnArchive(); return; }
   const vs=e.target.closest('[data-vsec]');
   if(vs){ openVideoSec(+vs.dataset.vsec, vs.dataset.from); return; }
   const c=e.target.closest('.card,.vitem,.vmedia,.tile[data-vid]');
@@ -919,9 +932,31 @@ function renderTexts(){
   $('#faqBox').innerHTML = list.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('');
   fitCols();
 }
+
+/* ---- コラム集（過去のコラム）----
+   保存：page='columnarch' / kind='text' / category=コラム集へ移した日時(ISO) / sort_order=もとの枠(1〜3) */
+const archRows=()=>(ITEMS||[]).filter(i=>i.page==='columnarch'&&i.kind==='text');
+const archBatches=()=>{ const m=new Map(); archRows().forEach(r=>{ const k=r.category||''; if(!m.has(k)) m.set(k,[]); m.get(k).push(r); });
+  return [...m.entries()].sort((a,b)=>a[0]<b[0]?1:-1).map(([k,v])=>[k,v.sort((a,b)=>a.sort_order-b.sort_order)]); };
+const fmtBatch=iso=>{ const d=new Date(iso); return isNaN(d)?'':`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`; };
+const colCard=r=>`<div class="col"><small>COLUMN 0${r.sort_order||1}</small><b>${esc(r.title)}</b><p>${esc(r.body||'')}</p><button class="colmore" type="button">続きを見る</button></div>`;
+function backToColumns(){ closePage(); setTimeout(()=>{ const el=$('#columns'); if(el) el.scrollIntoView({block:'start'}); },60); }
+async function openColumnArchive(){
+  const head=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← コラムへもどる</button><h2>知って得するコラム集</h2></div>`;
+  showSub(head+`<div class="empty-sub">読み込み中…</div>`); $('#subBack').onclick=backToColumns;
+  await loadItems(true);
+  const bs=archBatches();
+  let body;
+  if(ITEMS_ERR) body=`<div class="empty-sub">準備中です。<br><small>${esc(ITEMS_ERR)}</small></div>`;
+  else if(!bs.length) body=`<div class="empty-sub">コラム集は準備中です。</div>`;
+  else body=bs.map(([k,rows])=>`<div class="sgrp" style="--c:#3dbb6d"><h3>${k?esc(fmtBatch(k))+'までのコラム':'コラム'}</h3><div class="cols">${rows.map(colCard).join('')}</div></div>`).join('');
+  $('#subpage').innerHTML=head+`<p class="sub-lead">これまでに紹介したコラムを、いつでも読み返せます。</p>`+body;
+  $('#subBack').onclick=backToColumns;
+  fitCols();
+}
 /* コラム：ふだんは「タイトル＋2行」。切れているものだけ「続きを見る」を出す */
 function fitCols(){
-  $$('#colsBox .col').forEach(c=>{
+  $$('#colsBox .col, #subpage .col').forEach(c=>{
     const p=$('p',c), t=$('b',c), btn=$('.colmore',c); if(!p||!btn||c.classList.contains('open')||!p.offsetParent) return;
     btn.hidden = !(p.scrollHeight>p.clientHeight+1 || t.scrollHeight>t.clientHeight+1);
   });
@@ -1263,7 +1298,8 @@ function admRenderText(){
     <div class="adm-tabs">${admTabsHtml()}</div>
     <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}
       <div class="adm-note">${T.no} ${T.label}は、最大3つまで登録できます。${adm.page==='faq'?'保存した質問が、トップページの「よくある質問」に、そのまま表示されます。':'保存したコラムが、トップページの「コラム」に表示されます。'}（空にして保存するとその枠は表示されません）</div>
-      <div class="tgrid">${cards}</div><div style="max-width:780px">${diagCard()}</div></div>`;
+      ${adm.page==='column'?admMoveHtml():''}
+      <div class="tgrid">${cards}</div>${adm.page==='column'?admArchiveHtml():''}<div style="max-width:780px">${diagCard()}</div></div>`;
   $('#admClose').onclick=closeAdmin;
   $('#admLogout').onclick=async()=>{ try{await getSb().auth.signOut();}catch(e){} adm.signed=false; admLoginView(); };
   $$('[data-tab]',$('#admBox')).forEach(b=>b.onclick=()=>{ adm.page=b.dataset.tab; if(PAGES[adm.page]) adm.kind=PAGES[adm.page].kinds[0]; adm.msg=''; adm.tmsg=null; adm.img=null; adm.title=''; adm.dailyChk=false; admRender(); });
@@ -1273,7 +1309,59 @@ function admRenderText(){
     $('.t-save',card).onclick=()=>admSaveText(n,$('.t-title',card).value,ta.value);
     const c=$('.t-clear',card); if(c) c.onclick=()=>{ if(confirm('この枠を消しますか？')) admSaveText(n,'',''); };
   });
+  if(adm.page==='column') admBindArchive();
   admBindDiag();
+}
+
+/* ---- 管理画面：コラム集 ---- */
+function admArchiveHtml(){
+  const bs=archBatches(), cur=textRows('column').length;
+  const am=adm.amsg&&Date.now()-adm.amsg.ts<12000?`<div class="adm-msg ${adm.amsg.ok?'ok':'ng'}">${esc(adm.amsg.text)}</div>`:'';
+  const item=it=> adm.archEdit===it.id
+    ? `<div class="carch" data-aid="${it.id}"><div class="fld"><label class="lb">タイトル</label><input type="text" class="a-title" maxlength="80" value="${esc(it.title)}"></div><div class="fld"><label class="lb">内容</label><textarea class="a-body" maxlength="2000">${esc(it.body||'')}</textarea></div><div class="cbtn"><button class="btn-main" type="button" data-asave="${it.id}">保存する</button><button class="btn-sub" type="button" data-acancel>キャンセル</button></div></div>`
+    : `<div class="carch" data-aid="${it.id}"><div class="ct">${esc(it.title)}</div><div class="cb">${esc(it.body||'')}</div><div class="cbtn"><button class="btn-sub" type="button" data-aedit="${it.id}">編集</button><span class="lbl">再表示：</span>${[1,2,3].map(n=>`<button class="btn-sub" type="button" data-arestore="${it.id}" data-slot="${n}">コラム${n}</button>`).join('')}<button class="btn-sub red" type="button" data-adel="${it.id}">削除</button></div></div>`;
+  return `<div class="adm-h" style="margin-top:28px;max-width:780px">コラム集（過去のコラム）</div>
+    <div style="max-width:780px">${am}
+    ${bs.length?bs.map(([k,rows])=>`<div class="hint" style="margin:14px 0 6px;font-weight:700">${k?esc(fmtBatch(k))+'に移動':'日付なし'}（${rows.length}件）</div>${rows.map(item).join('')}`).join(''):'<div class="empty-sub" style="padding:16px">まだありません。上の「コラム集に移動する」を押すと、いまのコラムがここに入ります。</div>'}</div>`;
+}
+function admMoveHtml(){
+  const cur=textRows('column').length;
+  return `<div class="cmove"><p>いま表示しているコラム（${cur}件）を、まとめてコラム集へ移します。移したあとは、3つの枠が白紙になり、新しいコラムを書けます。</p><button class="btn-main" type="button" id="colMove" ${cur?'':'disabled'}>コラム集に移動する</button></div>`;
+}
+async function admArchDo(fn,okText){
+  try{ const r=await fn(); if(r&&r.error) throw r.error; await loadItems(true); renderTexts(); adm.amsg={ok:true,text:okText,ts:Date.now()}; }
+  catch(e){ adm.amsg={ok:false,text:'できませんでした：'+((e&&e.message)||e),ts:Date.now()}; }
+  admRenderText();
+}
+function admBindArchive(){
+  const box=$('#admBox'), sb=()=>getSb().from(CONFIG.ITEMS_TABLE);
+  const mv=$('#colMove'); if(mv) mv.onclick=()=>{
+    const rows=textRows('column'); if(!rows.length) return;
+    if(!confirm('いまのコラム（'+rows.length+'件）をコラム集に移動します。\nトップのコラムは白紙になります。よろしいですか？')) return;
+    const now=new Date().toISOString();
+    admArchDo(()=>sb().update({page:'columnarch',category:now}).in('id',rows.map(r=>r.id)),'コラム集に移動しました。コラムの枠は白紙になりました。');
+  };
+  $$('[data-aedit]',box).forEach(b=>b.onclick=()=>{ adm.archEdit=+b.dataset.aedit; admRenderText(); });
+  $$('[data-acancel]',box).forEach(b=>b.onclick=()=>{ adm.archEdit=null; admRenderText(); });
+  $$('[data-asave]',box).forEach(b=>b.onclick=()=>{
+    const w=b.closest('.carch'), t=$('.a-title',w).value.trim(), body=$('.a-body',w).value.trim();
+    if(!t||!body){ adm.amsg={ok:false,text:'タイトルと内容の両方を入力してください。',ts:Date.now()}; admRenderText(); return; }
+    adm.archEdit=null;
+    admArchDo(()=>sb().update({title:t.slice(0,80),body}).eq('id',+b.dataset.asave),'コラム集のコラムを保存しました。');
+  });
+  $$('[data-adel]',box).forEach(b=>b.onclick=()=>{
+    const it=ITEMS.find(x=>x.id===+b.dataset.adel); if(!it||!confirm('「'+it.title+'」を、コラム集から削除しますか？')) return;
+    admArchDo(()=>sb().delete().eq('id',it.id),'削除しました。');
+  });
+  $$('[data-arestore]',box).forEach(b=>b.onclick=async()=>{
+    const it=ITEMS.find(x=>x.id===+b.dataset.arestore), n=+b.dataset.slot, occ=textRows('column').find(r=>r.sort_order===n);
+    if(!it) return;
+    if(occ&&!confirm('コラム'+n+'には、いま「'+occ.title+'」が表示されています。\nこれをコラム集に移して、入れ替えますか？')) return;
+    admArchDo(async()=>{
+      if(occ){ const r1=await sb().update({page:'columnarch',category:new Date().toISOString()}).eq('id',occ.id); if(r1&&r1.error) return r1; }
+      return sb().update({page:'column',category:null,sort_order:n}).eq('id',it.id);
+    },'コラム'+n+'に再表示しました。');
+  });
 }
 async function admSaveText(n,titleRaw,bodyRaw){
   const T=TEXTS[adm.page], title=titleRaw.trim(), body=bodyRaw.trim();
