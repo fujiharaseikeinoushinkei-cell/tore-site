@@ -225,6 +225,76 @@ section[id]{scroll-margin-top:64px}
 .col{padding:18px 20px}
 .col b{margin:4px 0 6px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .col p{font-size:13px;color:var(--ink2);white-space:pre-wrap;word-break:break-word;line-height:1.85;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* ---- 本みたいに読む（雑誌リーダー） ---- */
+html.rd-open,html.rd-open body{overflow:hidden}
+.rd-open-wrap{margin:-2px 0 22px}
+.rd-open-wrap .btn-green{font-size:14px;padding:13px 26px}
+.rd{position:fixed;inset:0;z-index:500;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:0;background:radial-gradient(circle at 50% 38%,#fff9ea,#efe2c4 75%)}
+.rd-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;z-index:520;display:inline-flex;align-items:center;gap:6px;background:#2b2420;color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);border:0;cursor:pointer;font-family:inherit}
+.rd-back:hover{background:#000}
+.rd-prog{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:520;background:rgba(43,36,32,.85);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px;letter-spacing:.08em;pointer-events:none}
+.rd-hint{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 54px);transform:translateX(-50%);z-index:520;font-size:12.5px;font-weight:700;color:#6b5d4c;background:rgba(255,255,255,.9);padding:7px 16px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+.rd-hint.hide{opacity:0}
+.rd-track{position:relative;width:100%}
+.rd-stage{position:sticky;top:0;width:100%;overflow:hidden}
+.rd-book{position:absolute;left:50%;top:50%;width:calc(var(--pw)*2);height:var(--ph);margin-left:calc(var(--pw)*-1);margin-top:calc(var(--ph)*-.5 + 16px);perspective:calc(var(--pw)*4.2)}
+.rd-book.single{width:var(--pw);margin-left:calc(var(--pw)*-.5)}
+.rd-base{position:absolute;left:0;top:0;width:50%;height:100%;background:linear-gradient(90deg,#f3ead6,#e6dabf);border-radius:6px 0 0 6px;box-shadow:inset -10px 0 16px -10px rgba(0,0,0,.3);opacity:0;z-index:0}
+.rd-end{position:absolute;left:50%;top:0;width:50%;height:100%;z-index:1;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.45);border-radius:0 6px 6px 0}
+.rd-book.single .rd-end{left:0;width:100%;border-radius:6px}
+.rd-book.single .rd-base{display:none}
+.rd-leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.rd-book.single .rd-leaf{left:0;width:100%}
+.rd-face{position:absolute;inset:0;overflow:hidden;background:#fffdf7;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.45)}
+.rd-face.front{border-radius:0 6px 6px 0}
+.rd-face.back{transform:rotateY(180deg);border-radius:6px 0 0 6px}
+.rd-book.single .rd-face.front{border-radius:6px}
+.rd-face::after{content:"";position:absolute;inset:0;background:#2b1a0a;pointer-events:none;z-index:5}
+.rd-face.front::after{opacity:var(--shf,0)}
+.rd-face.back::after{opacity:var(--shb,.28)}
+.rd-face.front::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;background:linear-gradient(90deg,rgba(60,40,10,.22),transparent);z-index:4;pointer-events:none}
+.rd-face.back::before{content:"";position:absolute;right:0;top:0;bottom:0;width:7%;background:linear-gradient(270deg,rgba(60,40,10,.22),transparent);z-index:4;pointer-events:none}
+.rd-probe{position:fixed;left:-99999px;top:0;width:var(--pw);height:var(--ph);visibility:hidden;pointer-events:none}
+.pg{position:absolute;inset:0;overflow:hidden;font-size:calc(var(--u)*14px);line-height:1.9;color:#2b2420;background:#fffdf7}
+.pg-blank{background:#f6efe0}
+.pg .pn{position:absolute;bottom:3.4%;font-size:calc(var(--u)*12px);font-weight:700;color:#6b5d4c}
+.pg .pn.L{left:7%}.pg .pn.R{right:7%}
+.pg-cover{background:#fff7e8}
+.pg-cover .cv-stripe{position:absolute;left:0;right:0;bottom:0;height:46%;background:repeating-linear-gradient(135deg,#ffb3c7 0 calc(var(--u)*7px),#fff0f4 calc(var(--u)*7px) calc(var(--u)*14px));clip-path:polygon(0 34%,100% 0,100% 100%,0 100%)}
+.pg-cover .cv-pen{position:absolute;left:-6%;top:3%;width:84%;height:auto}
+.pg-cover .cv-ribbon{position:absolute;right:7%;top:22%;background:#2b2420;color:#fff;font-weight:900;font-size:calc(var(--u)*13px);letter-spacing:.12em;padding:calc(var(--u)*6px) calc(var(--u)*18px);clip-path:polygon(0 0,100% 10%,100% 90%,0 100%);transform:rotate(-3deg)}
+.pg-cover .cv-t{position:absolute;left:8%;right:4%;top:31%}
+.pg-cover .cv-t1{display:inline-block;font-size:calc(var(--u)*27px);font-weight:900;background:linear-gradient(transparent 58%,#ffe94d 58%);padding:0 calc(var(--u)*4px)}
+.pg-cover .cv-t2{display:block;font-size:calc(var(--u)*74px);font-weight:900;line-height:1.1;color:#fff;-webkit-text-stroke:calc(var(--u)*3px) #2b2420;paint-order:stroke fill;text-shadow:calc(var(--u)*5px) calc(var(--u)*5px) 0 #ff8fb1;margin-top:calc(var(--u)*4px);white-space:nowrap}
+.pg-cover .cv-sub{margin-top:calc(var(--u)*14px);font-size:calc(var(--u)*14px);font-weight:700}
+.pg-cover .cv-foot{position:absolute;left:8%;bottom:5%;font-size:calc(var(--u)*12px);font-weight:700;background:rgba(255,253,247,.85);padding:calc(var(--u)*4px) calc(var(--u)*12px);border-radius:99px}
+.pg-title{background:var(--b)}
+.pg-title .tp-stripe{position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-linear-gradient(135deg,var(--a) 0 calc(var(--u)*6px),transparent calc(var(--u)*6px) calc(var(--u)*12px));opacity:.35;clip-path:polygon(0 40%,100% 0,100% 100%,0 100%)}
+.pg-title .tp-kicker{position:absolute;left:9%;top:6%;font-size:calc(var(--u)*12px);font-weight:700;letter-spacing:.14em;color:#6b5d4c}
+.pg-title .tp-num{position:absolute;left:7%;top:10%;font-size:calc(var(--u)*116px);font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:calc(var(--u)*3px) #2b2420;paint-order:stroke fill;text-shadow:calc(var(--u)*6px) calc(var(--u)*6px) 0 var(--a)}
+.pg-title .tp-h{position:absolute;left:9%;right:9%;top:40%;margin:0;font-weight:900;line-height:1.55;color:#2b2420}
+.pg-title .tp-h span{background:linear-gradient(transparent 62%,var(--hl) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 calc(var(--u)*4px)}
+.pg-title .tp-date{position:absolute;left:9%;bottom:9%;font-size:calc(var(--u)*12px);font-weight:700;background:#fffdf7;padding:calc(var(--u)*4px) calc(var(--u)*12px);border-radius:99px}
+.pg-title .tp-side{position:absolute;right:5%;top:7%;writing-mode:vertical-rl;font-size:calc(var(--u)*12px);font-weight:700;letter-spacing:.3em;color:#6b5d4c}
+.pg-body .bp-corner{position:absolute;right:0;top:0;width:22%;aspect-ratio:1;background:var(--b);clip-path:polygon(0 0,100% 0,100% 100%)}
+.pg-body .bp-head{position:absolute;left:8%;right:20%;top:5.5%;display:flex;align-items:center;gap:calc(var(--u)*10px);font-weight:900}
+.pg-body .bp-head .n{flex:none;font-size:calc(var(--u)*12px);background:var(--a);color:#fff;border-radius:99px;padding:calc(var(--u)*2px) calc(var(--u)*10px);letter-spacing:.06em}
+.pg-body .bp-head .t{font-size:calc(var(--u)*12.5px);color:#6b5d4c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-body .rbd{position:absolute;left:8%;right:8%;top:14%;bottom:10%;overflow:hidden}
+.pg-body .rtx{font-size:calc(var(--u)*14.5px);line-height:2.05;white-space:pre-wrap;word-break:break-word;text-align:justify}
+.pg-body mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:700}
+.pg-body .bp-line{position:absolute;left:8%;right:8%;bottom:8.2%;border-top:calc(var(--u)*2px) dotted var(--a)}
+.pg-fill{background:var(--b)}
+.pg-fill .ff-dots{position:absolute;inset:0;background-image:radial-gradient(var(--a) calc(var(--u)*2.2px),transparent calc(var(--u)*2.6px));background-size:calc(var(--u)*22px) calc(var(--u)*22px);opacity:.4}
+.pg-fill .ff-card{position:absolute;left:10%;right:10%;top:34%;background:#fffdf7;border-radius:calc(var(--u)*18px);padding:calc(var(--u)*26px) calc(var(--u)*18px);text-align:center;box-shadow:calc(var(--u)*6px) calc(var(--u)*6px) 0 var(--a);border:calc(var(--u)*2px) solid #2b2420}
+.pg-fill .ff-card svg{width:calc(var(--u)*40px);height:auto;margin-bottom:calc(var(--u)*6px)}
+.pg-fill .ff-card .q{font-size:calc(var(--u)*19px);font-weight:900;line-height:1.6}
+.pg-end{background:#fff7e8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--u)*12px)}
+.pg-end svg{width:calc(var(--u)*46px);height:auto}
+.pg-end .e1{font-size:calc(var(--u)*32px);font-weight:900}
+.pg-end .e2{font-size:calc(var(--u)*13px);color:#6b5d4c;line-height:1.9}
+.pg-end .btn-green{font-size:calc(var(--u)*13px);padding:calc(var(--u)*12px) calc(var(--u)*22px)}
+
 .colarch-wrap{display:flex;justify-content:center;margin-top:22px}
 .colarch-wrap .btn-green{font-size:14px;padding:15px 30px}
 .carch{background:#fff;border:1.5px solid #e3dccb;border-radius:12px;padding:12px 14px;margin-bottom:10px}
@@ -772,6 +842,7 @@ document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pdf]');
   if(p){ const [id,i]=p.dataset.pdf.split(':'); const t=TRAININGS.find(x=>x.id===id); openModal(t,'pdf'); return; }
   if(e.target.closest('[data-colarch]')){ openColumnArchive(); return; }
+  if(e.target.closest('[data-colbook]')){ openColumnBook(); return; }
   const vs=e.target.closest('[data-vsec]');
   if(vs){ openVideoSec(+vs.dataset.vsec, vs.dataset.from); return; }
   const c=e.target.closest('.card,.vitem,.vmedia,.tile[data-vid]');
@@ -950,10 +1021,126 @@ async function openColumnArchive(){
   if(ITEMS_ERR) body=`<div class="empty-sub">準備中です。<br><small>${esc(ITEMS_ERR)}</small></div>`;
   else if(!bs.length) body=`<div class="empty-sub">コラム集は準備中です。</div>`;
   else body=bs.map(([k,rows])=>`<div class="sgrp" style="--c:#3dbb6d"><h3>${k?esc(fmtBatch(k))+'までのコラム':'コラム'}</h3><div class="cols">${rows.map(colCard).join('')}</div></div>`).join('');
-  $('#subpage').innerHTML=head+`<p class="sub-lead">これまでに紹介したコラムを、いつでも読み返せます。</p>`+body;
+  const bookBtn=(!ITEMS_ERR&&bs.length)?`<div class="rd-open-wrap"><button class="btn-green" type="button" data-colbook><svg class="i"><use href="#i-book"/></svg>本みたいに読む</button></div>`:'';
+  $('#subpage').innerHTML=head+`<p class="sub-lead">これまでに紹介したコラムを、いつでも読み返せます。</p>`+bookBtn+body;
   $('#subBack').onclick=backToColumns;
   fitCols();
 }
+/* ---- 本みたいに読む：雑誌のように、スクロールでページがめくれるリーダー ---- */
+const RD_PAL=[
+  {a:'#ff8fb1',b:'#ffe6ee',hl:'#ffe94d'},
+  {a:'#3fb7e8',b:'#def3fc',hl:'#ffe94d'},
+  {a:'#3dbb6d',b:'#e0f5e7',hl:'#ffe94d'},
+  {a:'#f59a2e',b:'#fdebd0',hl:'#ffe94d'}
+];
+const palStyle=p=>`--a:${p.a};--b:${p.b};--hl:${p.hl}`;
+const SPROUT_SVG='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 68V34" stroke="#7fc77f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M30 38C30 20 16 12 4 14c0 16 10 26 26 24z" fill="#a8dd8a"/><path d="M30 34c0-16 12-24 26-22 0 16-10 24-26 22z" fill="#6cc46b"/></svg>';
+const PENCIL_SVG='<svg class="cv-pen" viewBox="0 0 360 190" aria-hidden="true"><g transform="rotate(-22 180 95)"><g transform="translate(24,40)"><rect x="-14" width="14" height="26" rx="3" fill="#ffc9d8"/><rect width="250" height="26" fill="#3aa0e6"/><rect width="250" height="9" fill="#86c9f4"/><polygon points="250,0 304,13 250,26" fill="#f6dcb0"/><polygon points="284,8 304,13 284,18" fill="#2b2420"/></g><g transform="translate(46,98)"><rect x="-14" width="14" height="26" rx="3" fill="#ffc9d8"/><rect width="250" height="26" fill="#66c26a"/><rect width="250" height="9" fill="#a4e0a0"/><polygon points="250,0 304,13 250,26" fill="#f6dcb0"/><polygon points="284,8 304,13 284,18" fill="#2b2420"/></g></g></svg>';
+const rdTx=(t,first)=>{ let e=esc(t); if(first){ const m=e.match(/^[^。\n]{4,}?。/); if(m) e=`<mark>${m[0]}</mark>`+e.slice(m[0].length); } return e; };
+const rdPn=(idx,single)=>`<span class="pn ${(!single&&idx%2===1)?'L':'R'}">${idx}</span>`;
+const rdCover=n=>`<div class="pg pg-cover"><div class="cv-stripe"></div>${PENCIL_SVG}<div class="cv-ribbon">COLUMN BOOK</div><div class="cv-t"><span class="cv-t1">知って得する</span><span class="cv-t2">コラム集</span><div class="cv-sub">これまでのコラムを、一冊に。</div></div><div class="cv-foot">みんなの自主トレ ／ 全${n}本</div></div>`;
+const rdTitle=(c,ci,pal,idx,single)=>{ const L=(c.title||'').length, fs=L<=12?36:L<=24?30:24;
+  return `<div class="pg pg-title" style="${palStyle(pal)}"><div class="tp-stripe"></div><div class="tp-kicker">＼ COLUMN ／</div><div class="tp-num">${String(ci+1).padStart(2,'0')}</div><h3 class="tp-h" style="font-size:calc(var(--u)*${fs}px)"><span>${esc(c.title)}</span></h3>${c.date?`<div class="tp-date">${esc(c.date)}号</div>`:''}<div class="tp-side">知って得するコラム集</div>${rdPn(idx,single)}</div>`; };
+const rdBody=(c,ci,pal,text,first,idx,single)=>`<div class="pg pg-body" style="${palStyle(pal)}"><div class="bp-corner"></div><div class="bp-head"><span class="n">${String(ci+1).padStart(2,'0')}</span><span class="t">${esc(c.title)}</span></div><div class="rbd"><div class="rtx">${rdTx(text,first)}</div></div><div class="bp-line"></div>${rdPn(idx,single)}</div>`;
+const rdFill=pal=>`<div class="pg pg-fill" style="${palStyle(pal)}"><div class="ff-dots"></div><div class="ff-card">${SPROUT_SVG}<div class="q">続けることが、<br>いちばんの近道です。</div></div></div>`;
+const rdEnd=()=>`<div class="pg pg-end">${SPROUT_SVG}<div class="e1">おわり</div><div class="e2">最後まで読んでくださって、<br>ありがとうございました。</div><button class="btn-green" type="button" data-rdback>コラム集にもどる</button></div>`;
+function rdPaginate(body,fits){
+  const out=[]; let rest=String(body||'').replace(/\r/g,'').trim(), first=true;
+  while(rest.length){
+    if(fits(rest,first)){ out.push(rest); break; }
+    let lo=1, hi=rest.length;
+    while(lo<hi){ const mid=(lo+hi+1)>>1; if(fits(rest.slice(0,mid),first)) lo=mid; else hi=mid-1; }
+    let cut=lo; const seg=rest.slice(0,cut), k=Math.max(seg.lastIndexOf('\n'),seg.lastIndexOf('。'),seg.lastIndexOf('、'));
+    if(k>0&&k>cut-90) cut=k+1;
+    out.push(rest.slice(0,cut).trim()); rest=rest.slice(cut).trim(); first=false;
+  }
+  return out.length?out:[''];
+}
+function openColumnBook(){
+  const flat=[]; archBatches().forEach(([k,rows])=>rows.forEach(r=>flat.push({title:r.title||'',body:r.body||'',date:k?fmtBatch(k):''})));
+  if(!flat.length) return;
+  const rd=document.createElement('div'); rd.className='rd'; rd.tabIndex=-1; rd.setAttribute('role','dialog'); rd.setAttribute('aria-label','コラム集（本みたいに読む）');
+  rd.innerHTML='<button class="rd-back" type="button" data-rdback>← 戻る</button><div class="rd-hint">スクロールすると、ページがめくれます ↓</div><div class="rd-prog"></div><div class="rd-track"><div class="rd-stage"><div class="rd-book"></div></div></div>';
+  document.body.appendChild(rd); document.documentElement.classList.add('rd-open');
+  const stage=$('.rd-stage',rd), track=$('.rd-track',rd), book=$('.rd-book',rd), prog=$('.rd-prog',rd), hint=$('.rd-hint',rd);
+  let leaves=0, step=1, single=true, leafEls=[], base=null, pwPx=0, snapping=false, idleT, resizeT, closed=false;
+
+  function build(keepIdx){
+    const sh=rd.clientHeight, sw=rd.clientWidth;
+    single=!(sw>=900&&document.body.dataset.view!=='sp');
+    let ph,pw,u;
+    if(!single){ ph=Math.max(340,Math.min(sh-112,(sw-40)/2*4/3)); pw=ph*0.75; u=pw/480; }
+    else{ ph=Math.max(300,sh-124); pw=Math.min(sw-24,520,ph*0.8); u=pw/360; }
+    pwPx=pw; stage.style.height=sh+'px';
+    const vars=`--pw:${pw}px;--ph:${ph}px;--u:${u}`;
+    book.className='rd-book'+(single?' single':''); book.style.cssText=vars;
+    // ページの文字量をはかって、ページごとに分ける
+    const probe=document.createElement('div'); probe.className='rd-probe'; probe.style.cssText=vars;
+    probe.innerHTML=rdBody({title:''},0,RD_PAL[0],'',true,1,single); document.body.appendChild(probe);
+    const tx=$('.rtx',probe), bd=$('.rbd',probe);
+    const pages=[rdCover(flat.length)];
+    flat.forEach((c,ci)=>{
+      const pal=RD_PAL[ci%RD_PAL.length];
+      if(!single&&pages.length%2===0) pages.push(rdFill(pal));
+      pages.push(rdTitle(c,ci,pal,pages.length,single));
+      rdPaginate(c.body,(t,first)=>{ tx.innerHTML=rdTx(t,first); return tx.offsetHeight<=bd.clientHeight; })
+        .forEach((t,k)=>pages.push(rdBody(c,ci,pal,t,k===0,pages.length,single)));
+    });
+    if(!single&&pages.length%2===1) pages.push(rdFill(RD_PAL[0]));
+    probe.remove();
+    // 本のかたちに組み立てる
+    book.innerHTML='<div class="rd-base"></div><div class="rd-end">'+rdEnd()+'</div>'; base=$('.rd-base',book);
+    leafEls=[];
+    const add=(f,b)=>{ const l=document.createElement('div'); l.className='rd-leaf'; l.innerHTML=`<div class="rd-face front">${f}</div><div class="rd-face back">${b||'<div class="pg pg-blank"></div>'}</div>`; book.appendChild(l); leafEls.push(l); };
+    if(!single){ for(let k=0;k<pages.length/2;k++) add(pages[2*k],pages[2*k+1]); }
+    else{ pages.forEach(p=>add(p,'')); }
+    leaves=leafEls.length; step=Math.max(160,Math.round(sh*0.62));
+    track.style.height=(sh+leaves*step)+'px';
+    rd.scrollTop=Math.min(leaves,Math.max(0,keepIdx||0))*step;
+    upd();
+  }
+  function upd(){
+    const p=Math.min(leaves,Math.max(0,rd.scrollTop/step));
+    leafEls.forEach((l,k)=>{
+      const t=Math.min(1,Math.max(0,p-k)), e=t<.5?2*t*t:1-2*(1-t)*(1-t);
+      l.style.transform=t===0?'':`rotateY(${(-180*e).toFixed(2)}deg)`;
+      l.style.zIndex=(t>0&&t<1)?500:(t>=1?100+k:100+leaves-k);
+      l.style.setProperty('--shf',(e*0.3).toFixed(3)); l.style.setProperty('--shb',((1-e)*0.3).toFixed(3));
+      l.style.visibility=(single&&t>=1)?'hidden':'visible';
+    });
+    if(!single){ const o=Math.min(1,p); book.style.transform=`translateX(${(-(1-o)*pwPx/2).toFixed(1)}px)`; if(base) base.style.opacity=o; }
+    else book.style.transform='';
+    const idx=Math.round(p);
+    prog.textContent=idx===0?'表紙':(idx>=leaves?'おわり':`${idx} / ${leaves-1}`);
+  }
+  function go(i){ i=Math.min(leaves,Math.max(0,i)); snapping=true; rd.scrollTo({top:i*step,behavior:'smooth'}); clearTimeout(idleT); setTimeout(()=>{ snapping=false; },600); }
+  rd.addEventListener('scroll',()=>{
+    upd(); hint.classList.add('hide');
+    if(snapping) return; clearTimeout(idleT);
+    idleT=setTimeout(()=>{ const t=Math.round(rd.scrollTop/step)*step; if(Math.abs(t-rd.scrollTop)>2) go(Math.round(rd.scrollTop/step)); },160);
+  },{passive:true});
+  function close(){ if(closed) return; closed=true; window.removeEventListener('resize',onResize); document.removeEventListener('keydown',onKey,true); clearTimeout(idleT); clearTimeout(resizeT); rd.remove(); document.documentElement.classList.remove('rd-open'); const b=$('[data-colbook]'); if(b) b.focus({preventScroll:true}); }
+  function onKey(e){
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); return; }
+    const idx=Math.round(rd.scrollTop/step);
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); go(idx+1); }
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); go(idx-1); }
+    else if(e.key==='Home'){ e.preventDefault(); go(0); }
+    else if(e.key==='End'){ e.preventDefault(); go(leaves); }
+  }
+  function onResize(){ clearTimeout(resizeT); resizeT=setTimeout(()=>build(Math.round(rd.scrollTop/step)),150); }
+  rd.addEventListener('click',e=>{
+    if(e.target.closest('[data-rdback]')){ close(); return; }
+    if(e.target.closest('button,a')) return;
+    const sel=window.getSelection&&window.getSelection().toString(); if(sel) return;
+    const idx=Math.round(rd.scrollTop/step);
+    go(e.clientX>rd.clientWidth*(single?0.4:0.5)?idx+1:idx-1);
+  });
+  window.addEventListener('resize',onResize); document.addEventListener('keydown',onKey,true);
+  build(0); rd.focus({preventScroll:true});
+  setTimeout(()=>hint.classList.add('hide'),6000);
+}
+
 /* コラム：ふだんは「タイトル＋2行」。切れているものだけ「続きを見る」を出す */
 function fitCols(){
   $$('#colsBox .col, #subpage .col').forEach(c=>{
