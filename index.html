@@ -206,6 +206,30 @@ section[id]{scroll-margin-top:64px}
 .subhead{font-size:22px;letter-spacing:.06em;margin:44px 0 16px;display:flex;align-items:center;gap:10px}
 .subhead::before{content:"";width:6px;height:24px;border-radius:3px;background:var(--green)}
 .pdflist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+/* ---- 自主トレ（資料）：横3列×縦2列、写真にタイトル入り ---- */
+.shgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sh-tile{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;box-shadow:0 12px 26px -16px rgba(60,40,10,.6);transition:.3s;background:linear-gradient(135deg,var(--c),#2b2420);padding:0}
+.sh-tile:hover{transform:translateY(-5px);box-shadow:0 20px 32px -16px rgba(60,40,10,.6)}
+.sh-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.sh-tile:hover img{transform:scale(1.07)}
+.sh-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06) 30%,rgba(0,0,0,.68));pointer-events:none}
+.sh-tile .sh-tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--c);color:#fff;font-size:11.5px;font-weight:700;padding:3px 12px;border-radius:999px;letter-spacing:.06em}
+.sh-tile .sh-cnt{position:absolute;right:12px;top:12px;z-index:2;background:rgba(255,255,255,.92);color:var(--green-d);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.sh-tile .sh-cnt.off{color:#8a7f6e}
+.sh-tile .sh-title{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-size:26px;font-weight:900;letter-spacing:.06em;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.sh-tile .sh-nophoto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.35}
+.sh-tile .sh-nophoto svg{width:56px;height:56px}
+@container fr (max-width:1080px){.sh-tile .sh-title{font-size:21px}}
+.shadm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:780px;margin-bottom:8px}
+.shadm-it{background:#fff;border:1.5px solid #e3dccb;border-radius:12px;padding:8px}
+.shadm-ph{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--c),#2b2420);margin-bottom:8px}
+.shadm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shadm-ph b{position:absolute;z-index:2;left:8px;bottom:6px;color:#fff;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.shadm-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.shadm-ph i{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px;opacity:.8}
+.shadm-m{font-size:11.5px;color:var(--ink2);margin-bottom:6px}
+.shadm-it .btn-sub{display:inline-block;margin:0 4px 4px 0;cursor:pointer}
+
 .pdfrow{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 10px 22px -16px rgba(60,40,10,.5);display:flex;align-items:center;gap:14px;border-left:6px solid var(--c,#3dbb6d)}
 .pdfrow .pn{font-weight:700;font-size:15px;min-width:7.5em}
 .pdfrow .pn small{display:block;font-weight:400;font-size:11px;color:var(--ink2)}
@@ -507,6 +531,12 @@ html.rd-open,html.rd-open body{overflow:hidden}
   .sec-head{align-items:center}
   .btn-green{font-size:11px;padding:9px 14px}
   .cards{grid-template-columns:repeat(2,1fr);gap:12px}
+  .shgrid{gap:8px}
+  .sh-tile{aspect-ratio:3/4;border-radius:10px}
+  .sh-tile .sh-title{font-size:14px;left:8px;right:8px;bottom:8px}
+  .sh-tile .sh-tag{font-size:9px;left:6px;top:6px;padding:2px 7px}
+  .sh-tile .sh-cnt{font-size:9px;right:6px;top:auto;bottom:auto;display:none}
+  .shadm{grid-template-columns:repeat(2,1fr)}
   .card .lb{font-size:12px;padding:7px 4px}
   .card .tx{font-size:11px;padding:10px 6px 12px}
   .vgrid{grid-template-columns:1fr 1fr;gap:12px}
@@ -631,7 +661,7 @@ html.rd-open,html.rd-open body{overflow:hidden}
       <div class="sec-head"><div><span class="sec-kicker">＼ 見ながらいっしょに ／</span><h2>動画で学ぶ</h2></div></div>
       <div class="vrows" id="vgrid"></div>
       <h3 class="subhead" id="pdfs">自主トレ（資料）</h3>
-      <div class="pdflist" id="pdflist"></div>
+      <div class="shgrid" id="pdflist"></div>
     </section>
 
     <!-- コラム（カフェのバナー） -->
@@ -726,15 +756,6 @@ const gradStyle = t => `--c1:${t.color}cc;--c2:${t.color}`;
 
 /* ---------- 動画で学ぶ ---------- */
 
-
-/* ---------- 自主トレ（資料） ---------- */
-$('#pdflist').innerHTML = TRAININGS.map(t=>`
-  <div class="pdfrow" style="--c:${t.color}">
-    <div class="pn">${t.name}<small>${t.caption.replace(/<br>/g,' ')}</small></div>
-    ${t.pdf.length
-      ? `<div class="pb">${t.pdf.map((p,i)=>`<button class="pbtn" type="button" data-pdf="${t.id}:${i}"><svg class="i"><use href="#i-pdf"/></svg>${p.title||'資料を開く'}</button>`).join('')}</div>`
-      : `<span class="soonmsg2">資料は準備中です</span>`}
-  </div>`).join('');
 
 /* ---------- PDFを開く／保存する ---------- */
 async function openPdf(url){
@@ -835,6 +856,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); if((e
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pdf]');
   if(p){ const [id,i]=p.dataset.pdf.split(':'); const t=TRAININGS.find(x=>x.id===id); openModal(t,'pdf'); return; }
+  const sh=e.target.closest('[data-sh]');
+  if(sh){ const S=SHIRYO.find(x=>x.key===sh.dataset.sh); if(S) openPage('purpose',{type:S.type,cat:S.cat||undefined}); return; }
   const tsw=e.target.closest('[data-tp-type]');
   if(tsw){ tpType=tsw.dataset.tpType; renderTrainingCards(); return; }
   if(e.target.closest('[data-tp-all]')){ openPage('purpose',{type:tpType}); return; }
@@ -969,6 +992,7 @@ async function loadItems(force){
   }catch(e){ ITEMS=[]; ITEMS_ERR=(e&&e.message)||String(e); }
   try{ renderVideos(); }catch(e){}
   try{ renderTrainingCards(); }catch(e){}
+  try{ renderShiryo(); }catch(e){}
   return ITEMS;
 }
 function storagePath(url){ const k='/'+CONFIG.BUCKET+'/'; const i=(url||'').indexOf(k); return i<0?'':decodeURIComponent(url.slice(i+k.length).split('?')[0]); }
@@ -1185,6 +1209,29 @@ function renderTrainingCards(){
   tpFirst=false;
 }
 renderTrainingCards();
+
+/* ---------- 自主トレ（資料）：管理画面「① 目的別」の登録と連動（横3列×縦2列） ----------
+   写真の差し替え：page='shiryo' / kind='text' / category=下の key / image_url=写真 */
+const SHIRYO=[
+  {key:'stretch',title:'ストレッチ',tag:'ストレッチ',type:'stretch', cat:'',        color:'#e58fc4',def:'stretch'},
+  {key:'head',   title:'頭・首',    tag:'筋トレ',    type:'strength',cat:'頭・首',  color:'#7b9ee6',def:''},
+  {key:'upper',  title:'上肢',      tag:'筋トレ',    type:'strength',cat:'上肢',    color:'#8b7bd8',def:'senior'},
+  {key:'core',   title:'体幹',      tag:'筋トレ',    type:'strength',cat:'体幹・腰',color:'#4aa3e0',def:'core'},
+  {key:'legs',   title:'下肢',      tag:'筋トレ',    type:'strength',cat:'下肢',    color:'#58b46a',def:'legs'},
+  {key:'sports', title:'スポーツ',  tag:'スポーツ',  type:'sports',  cat:'',        color:'#2fb5a3',def:'sports'}
+];
+const shiryoRow=k=>(ITEMS||[]).find(i=>i.page==='shiryo'&&i.kind==='text'&&i.category===k);
+const shiryoImg=S=>{ const r=shiryoRow(S.key); if(r&&safeUrl(r.image_url)) return r.image_url; const t=TRAININGS.find(x=>x.id===S.def); return t&&t.img?src(t.img):''; };
+const shiryoCount=S=>S.cat?tpGroupItems(S.type,S.cat).length:(ITEMS||[]).filter(i=>i.page==='purpose'&&(i.purpose_type||'strength')===S.type).length;
+function renderShiryo(){
+  const box=$('#pdflist'); if(!box) return;
+  box.innerHTML=SHIRYO.map(S=>{ const img=shiryoImg(S), n=shiryoCount(S);
+    return `<button class="sh-tile" type="button" data-sh="${S.key}" style="--c:${S.color}" aria-label="${esc(S.title)}の資料を見る">
+      ${img?`<img alt="${esc(S.title)}" loading="lazy" src="${esc(img)}">`:`<span class="sh-nophoto"><svg class="i"><use href="#i-pdf"/></svg></span>`}
+      <span class="sh-tag">${esc(S.tag)}</span><span class="sh-cnt ${n?'':'off'}">${n?'資料 '+n+'件':'準備中'}</span>
+      <span class="sh-title">${esc(S.title)}</span></button>`; }).join('');
+}
+renderShiryo();
 
 /* ---- 動画の3シリーズ ----
    動画の保存：page='video' / kind='video'
@@ -1453,8 +1500,46 @@ function admRender(){
   const pwCard=admPwHtml();
   $('#admBox').innerHTML=`<div class="adm-hd"><b>管理画面</b><button type="button" id="admLogout">ログアウト</button><button type="button" id="admClose">閉じる</button></div>
     <div class="adm-tabs">${admTabsHtml()}</div>
-    <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}<div class="adm-grid"><div class="adm-main">${chips}${listHtml}</div><div class="adm-side">${form}${pwCard}${memo}${diagCard()}</div></div></div>`;
+    <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}<div class="adm-grid"><div class="adm-main">${chips}${listHtml}${adm.page==='purpose'?admShiryoHtml():''}</div><div class="adm-side">${form}${pwCard}${memo}${diagCard()}</div></div></div>`;
   admBind();
+  if(adm.page==='purpose') admBindShiryo();
+}
+
+/* ---- 管理画面：トップ「自主トレ（資料）」の写真 ---- */
+function admShiryoHtml(){
+  const m=adm.smsg&&Date.now()-adm.smsg.ts<12000?`<div class="adm-msg ${adm.smsg.ok?'ok':'ng'}" style="max-width:780px">${esc(adm.smsg.text)}</div>`:'';
+  return `<div class="adm-h" style="margin-top:30px;max-width:780px">トップページ「自主トレ（資料）」の写真</div>
+    <div class="hint" style="max-width:780px;margin-bottom:10px;font-size:12px;line-height:1.7;color:var(--ink2)">トップでは、下の6枚が「横3列×縦2列」で並び、写真の上にタイトルが入ります。タイトルと資料の件数は、上で登録した内容から自動で決まります。写真だけ、ここで入れ替えられます。</div>
+    <div class="shadm">${SHIRYO.map(S=>{ const img=shiryoImg(S), r=shiryoRow(S.key), n=shiryoCount(S);
+      return `<div class="shadm-it" style="--c:${S.color}"><div class="shadm-ph">${img?`<img alt="" src="${esc(img)}">`:'<i>写真なし</i>'}<b>${esc(S.title)}</b></div>
+      <div class="shadm-m">${esc(S.tag)}・資料 ${n}件</div>
+      <label class="btn-sub">${img?'写真を変更':'写真を追加'}<input type="file" accept="image/*" data-shfile="${S.key}" hidden></label>${r&&r.image_url?`<button class="btn-sub" type="button" data-shreset="${S.key}">もとに戻す</button>`:''}</div>`; }).join('')}</div>${m}`;
+}
+async function admShiryoDo(fn,okText){
+  try{ await fn(); await loadItems(true); renderShiryo(); adm.smsg={ok:true,text:okText,ts:Date.now()}; }
+  catch(e){ adm.smsg={ok:false,text:'できませんでした：'+((e&&e.message)||e),ts:Date.now()}; }
+  admRender();
+}
+function admBindShiryo(){
+  const box=$('#admBox'), tb=()=>getSb().from(CONFIG.ITEMS_TABLE);
+  $$('[data-shfile]',box).forEach(inp=>inp.onchange=()=>{
+    const f=inp.files[0]; if(!f) return; const S=SHIRYO.find(x=>x.key===inp.dataset.shfile);
+    admShiryoDo(async()=>{
+      const {blob}=await compressImage(f,900,0.8);
+      const url=await uploadFile('img',blob,'jpg','image/jpeg'), row=shiryoRow(S.key);
+      let r; if(row) r=await tb().update({image_url:url}).eq('id',row.id);
+      else r=await tb().insert({page:'shiryo',kind:'text',category:S.key,title:S.title,image_url:url,sort_order:SHIRYO.indexOf(S)+1,daily:false});
+      if(r&&r.error){ try{ await getSb().storage.from(CONFIG.BUCKET).remove([storagePath(url)]); }catch(_){} throw r.error; }
+      if(row&&row.image_url){ const p=storagePath(row.image_url); if(p){ try{ await getSb().storage.from(CONFIG.BUCKET).remove([p]); }catch(_){} } }
+    },'「'+S.title+'」の写真を変更しました。トップに反映されます。');
+  });
+  $$('[data-shreset]',box).forEach(b=>b.onclick=()=>{
+    const S=SHIRYO.find(x=>x.key===b.dataset.shreset), row=shiryoRow(S.key); if(!row||!confirm('「'+S.title+'」の写真を、もとの写真に戻しますか？')) return;
+    admShiryoDo(async()=>{
+      const r=await tb().delete().eq('id',row.id); if(r&&r.error) throw r.error;
+      const p=storagePath(row.image_url); if(p){ try{ await getSb().storage.from(CONFIG.BUCKET).remove([p]); }catch(_){} }
+    },'もとの写真に戻しました。');
+  });
 }
 function admBind(){
   const box=$('#admBox');
