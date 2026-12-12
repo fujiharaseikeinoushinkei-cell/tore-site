@@ -122,6 +122,9 @@ section[id]{scroll-margin-top:64px}
 /* ============ おすすめトレーニング ============ */
 .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 @container fr (max-width:1080px){.cards{grid-template-columns:repeat(3,1fr)}}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+@container fr (max-width:1080px){.cards.c4{grid-template-columns:repeat(2,1fr)}}
+.sgrp{scroll-margin-top:72px}
 .card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(60,40,10,.4);cursor:pointer;transition:.3s;text-align:left;opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
 .card:hover{transform:translateY(-6px);box-shadow:0 18px 30px -14px rgba(60,40,10,.5)}
 .card .im{aspect-ratio:210/101;overflow:hidden;background:#eee}
@@ -617,8 +620,9 @@ html.rd-open,html.rd-open body{overflow:hidden}
     <section class="sec" id="training">
       <div class="sec-head">
         <div><span class="sec-kicker">＼ 目的別に選ぶ ／</span><h2>おすすめトレーニング</h2></div>
-        <a class="btn-green" href="#videos">すべてのトレーニングを見る<svg class="i"><use href="#i-arrow"/></svg></a>
+        <button class="btn-green" type="button" data-tp-all>すべてのトレーニングを見る<svg class="i"><use href="#i-arrow"/></svg></button>
       </div>
+      <div class="purpose-type-switch" id="tpSwitch" style="margin-bottom:18px"></div>
       <div class="cards" id="cards"></div>
     </section>
 
@@ -719,16 +723,6 @@ function thumb(t,cls){
   return `<svg class="i"><use href="#${t.icon}"/></svg>`;
 }
 const gradStyle = t => `--c1:${t.color}cc;--c2:${t.color}`;
-
-/* ---------- おすすめトレーニング（目的別のカード） ---------- */
-const badge = (ok,icon,label)=>`<span class="bd ${ok?'':'off'}"><svg class="i"><use href="#${icon}"/></svg>${label}</span>`;
-$('#cards').innerHTML = TRAININGS.map((t,i)=>`
-  <button class="card" type="button" data-id="${t.id}" style="animation-delay:${.12*i+.5}s">
-    <div class="im ${t.img?'':'phg'}" style="${t.img?'':gradStyle(t)}">${thumb(t)}</div>
-    <div class="lb" style="background:${t.color}"><svg class="i"><use href="#${t.icon}"/></svg>${t.name}</div>
-    <div class="tx">${t.caption}</div>
-    <div class="bds">${badge(!!t.video,'i-play','動画')}${badge(t.pdf.length>0,'i-pdf','資料')}</div>
-  </button>`).join('');
 
 /* ---------- 動画で学ぶ ---------- */
 
@@ -841,6 +835,11 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); if((e
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pdf]');
   if(p){ const [id,i]=p.dataset.pdf.split(':'); const t=TRAININGS.find(x=>x.id===id); openModal(t,'pdf'); return; }
+  const tsw=e.target.closest('[data-tp-type]');
+  if(tsw){ tpType=tsw.dataset.tpType; renderTrainingCards(); return; }
+  if(e.target.closest('[data-tp-all]')){ openPage('purpose',{type:tpType}); return; }
+  const tpc=e.target.closest('[data-tp-card]');
+  if(tpc){ openPage('purpose',{type:tpType,cat:tpc.dataset.tpCard}); return; }
   if(e.target.closest('[data-colarch]')){ openColumnArchive(); return; }
   if(e.target.closest('[data-colbook]')){ openColumnBook(); return; }
   const vs=e.target.closest('[data-vsec]');
@@ -969,6 +968,7 @@ async function loadItems(force){
     ITEMS=data||[];
   }catch(e){ ITEMS=[]; ITEMS_ERR=(e&&e.message)||String(e); }
   try{ renderVideos(); }catch(e){}
+  try{ renderTrainingCards(); }catch(e){}
   return ITEMS;
 }
 function storagePath(url){ const k='/'+CONFIG.BUCKET+'/'; const i=(url||'').indexOf(k); return i<0?'':decodeURIComponent(url.slice(i+k.length).split('?')[0]); }
@@ -1161,6 +1161,31 @@ renderTexts();
 
 /* ---- トップ「動画で学ぶ」：管理画面で登録した動画を表示（クリックで再生） ---- */
 const videoRows = () => (ITEMS||[]).filter(i=>i.kind==='video' && ytId(i.video_url));
+/* ---------- おすすめトレーニング：管理画面「① 目的別」と同じ区分（筋トレ／ストレッチ＝部位、スポーツ＝競技） ---------- */
+const TP_TYPES=[{key:'strength',label:'筋トレ'},{key:'stretch',label:'ストレッチ'},{key:'sports',label:'スポーツ'}];
+const TP_ICONS={'頭・首':'i-heart','上肢':'i-dumbbell','体幹・腰':'i-run','下肢':'i-shield'};
+let tpType='strength', tpFirst=true;
+const tpGroupItems=(type,name)=>(ITEMS||[]).filter(i=>i.page==='purpose'&&(i.purpose_type||'strength')===type&&(name==='頭・首'?['頭','首','頭・首'].includes(i.category):i.category===name));
+function renderTrainingCards(){
+  const box=$('#cards'); if(!box) return;
+  const sw=$('#tpSwitch');
+  sw.innerHTML=TP_TYPES.map(t=>`<button type="button" data-tp-type="${t.key}" class="${tpType===t.key?'on':''}">${t.label}</button>`).join('');
+  const groups=tpType==='sports'?SPORTS.map(n=>({name:n,label:n,color:'#2fb5a3',icon:'i-star'})):CATS.map(c=>({name:c.name,label:c.name==='体幹・腰'?'体幹':c.name,color:c.color,icon:TP_ICONS[c.name]||'i-run'}));
+  box.className='cards '+(tpType==='sports'?'':'c4');
+  box.innerHTML=groups.map((g,i)=>{
+    const list=tpGroupItems(tpType,g.name), first=list.map(itemThumb).find(Boolean)||'';
+    const delay=tpFirst?(.12*i+.5):(.05*i);
+    return `<button class="card" type="button" data-tp-card="${esc(g.name)}" style="animation-delay:${delay}s">
+      <div class="im ${first?'':'phg'}" style="${first?'':`--c1:${g.color}cc;--c2:${g.color}`}">${first?`<img alt="" loading="lazy" src="${esc(first)}">`:`<svg class="i"><use href="#${g.icon}"/></svg>`}</div>
+      <div class="lb" style="background:${g.color}"><svg class="i"><use href="#${g.icon}"/></svg>${esc(g.label)}</div>
+      <div class="tx">${esc(tpType==='sports'?g.label+'の自主トレ':g.label+'の'+(tpType==='stretch'?'ストレッチ':'筋トレ'))}</div>
+      <div class="bds"><span class="bd ${list.length?'':'off'}"><svg class="i"><use href="#i-pdf"/></svg>${list.length?'資料 '+list.length+'件':'準備中'}</span></div>
+    </button>`;
+  }).join('');
+  tpFirst=false;
+}
+renderTrainingCards();
+
 /* ---- 動画の3シリーズ ----
    動画の保存：page='video' / kind='video'
      purpose_type … 'daily'(①) | 'ten'(②) | 'stretch'・'strength'(③のジャンル)
@@ -1275,11 +1300,11 @@ function tileHtml(it,showSrc){
     <div class="tt">${esc(it.title)}${srcLabel}</div></a>`;
 }
 let publicPurposeType='strength';
-async function openPage(key){
+async function openPage(key,opt){
   if(key==='video') return openVideoHub();
   const isPurpose=key==='purpose'||key==='stretch'||key==='sports';
   const P=isPurpose?PAGES.purpose:PAGES[key]; if(!P) return;
-  const initialType=key==='stretch'?'stretch':key==='sports'?'sports':'strength';
+  const initialType=(opt&&opt.type)||(key==='stretch'?'stretch':key==='sports'?'sports':'strength');
   if(isPurpose) publicPurposeType=initialType;
   const box=$('#subpage');
   box.innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>${isPurpose&&key==='stretch'?'ストレッチ':key==='sports'?'スポーツ':P.no+' '+P.label}</h2></div><p class="sub-lead">${isPurpose?(key==='stretch'?'ストレッチの自主トレ資料を部位ごとに探せます。':key==='sports'?'スポーツを選び、競技別の自主トレ資料を探せます。':'筋トレ・ストレッチ・スポーツを選び、資料を探せます。'):P.lead}</p><div class="empty-sub">読み込み中…</div>`;
@@ -1292,7 +1317,7 @@ async function openPage(key){
     const list=items.filter(i=>i.page==='daily'||i.daily);
     body=list.length?`<div class="tiles">${list.map(i=>tileHtml(i,true)).join('')}</div>`:'<div class="empty-sub">準備中です。公開までしばらくお待ちください。</div>';
   }else if(isPurpose){
-    let selectedSport='';
+    let selectedSport=(opt&&opt.type==='sports'&&opt.cat)||'';
     const renderPurposeList=type=>{
       const list=items.filter(i=>i.page==='purpose'&&(i.purpose_type||'strength')===type);
       if(type==='sports'){
@@ -1301,7 +1326,7 @@ async function openPage(key){
         return `<button type="button" class="sports-back" data-sport-back>← スポーツ一覧にもどる</button><h3 class="subhead">${esc(selectedSport)}</h3>${g.length?`<div class="tiles">${g.map(i=>tileHtml(i,false)).join('')}</div>`:'<div class="empty-sub">このスポーツの資料は準備中です。</div>'}`;
       }
       return CATS.map(c=>{ const g=list.filter(i=>c.name==='頭・首'?['頭','首','頭・首'].includes(i.category):i.category===c.name);
-        return `<div class="sgrp" style="--c:${c.color}"><h3>${esc(c.name==='体幹・腰'?'体幹':c.name)}</h3>${g.length?`<div class="tiles">${g.map(i=>tileHtml(i,false)).join('')}</div>`:'<div class="empty-sub">準備中です</div>'}</div>`; }).join('');
+        return `<div class="sgrp" data-cat="${esc(c.name)}" style="--c:${c.color}"><h3>${esc(c.name==='体幹・腰'?'体幹':c.name)}</h3>${g.length?`<div class="tiles">${g.map(i=>tileHtml(i,false)).join('')}</div>`:'<div class="empty-sub">準備中です</div>'}</div>`; }).join('');
     };
     const selector=key==='purpose'?`<div class="purpose-type-switch"><button type="button" data-public-purpose="strength" class="${initialType==='strength'?'on':''}">筋トレ</button><button type="button" data-public-purpose="stretch" class="${initialType==='stretch'?'on':''}">ストレッチ</button><button type="button" data-public-purpose="sports" class="${initialType==='sports'?'on':''}">スポーツ</button></div>`:'';
     body=selector+`<div id="purposeItems">${renderPurposeList(initialType)}</div>`;
@@ -1317,6 +1342,7 @@ async function openPage(key){
       $('#purposeItems').innerHTML=renderPurposeList(publicPurposeType); bindPurposeItems();
     });
     bindPurposeItems();
+    if(opt&&opt.cat&&initialType!=='sports'){ const g=[...box.querySelectorAll('.sgrp[data-cat]')].find(x=>x.dataset.cat===opt.cat); if(g) setTimeout(()=>g.scrollIntoView({block:'start'}),30); }
     return;
   }else{
     const list=items.filter(i=>i.page===key);
