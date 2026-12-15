@@ -43,23 +43,12 @@ body[data-view="sp"] .frame::before{content:"";position:sticky;top:0;display:blo
 }
 
 /* ============ ヘッダー ============ */
-section[id]{scroll-margin-top:64px}
 .hd{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px 4cqw;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #eee6d6}
 .logo{display:flex;align-items:center;gap:10px}
 .logo svg{width:44px;height:44px}
 .logo b{display:block;font-size:24px;letter-spacing:.06em;color:#4a3523;line-height:1.1}
 .logo small{display:block;font-size:11px;color:var(--ink2);letter-spacing:.04em;margin-top:2px}
-.nav{display:flex;gap:26px;margin-left:auto;margin-right:218px}
-@media(min-width:761px) and (max-width:1180px){
-  .hd{gap:12px}
-  .nav{gap:14px}
-  .nav{margin-right:206px}
-  .nav a{font-size:12px;gap:4px}
-  .logo b{font-size:17px;white-space:nowrap}
-  .logo svg{width:36px;height:36px}
-  .logo small{display:none}
-}
-@media(min-width:761px) and (max-width:900px){.viewswitch{display:none}.nav{margin-right:0}}
+.nav{display:flex;gap:26px;margin-left:auto;margin-right:150px}
 .nav a{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#4b3d31;padding:8px 2px;position:relative;white-space:nowrap}
 .nav a:hover{color:var(--green-d)}
 .nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--green);border-radius:2px}
@@ -122,9 +111,6 @@ section[id]{scroll-margin-top:64px}
 /* ============ おすすめトレーニング ============ */
 .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 @container fr (max-width:1080px){.cards{grid-template-columns:repeat(3,1fr)}}
-.cards.c4{grid-template-columns:repeat(4,1fr)}
-@container fr (max-width:1080px){.cards.c4{grid-template-columns:repeat(2,1fr)}}
-.sgrp{scroll-margin-top:72px}
 .card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(60,40,10,.4);cursor:pointer;transition:.3s;text-align:left;opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
 .card:hover{transform:translateY(-6px);box-shadow:0 18px 30px -14px rgba(60,40,10,.5)}
 .card .im{aspect-ratio:210/101;overflow:hidden;background:#eee}
@@ -143,50 +129,6 @@ section[id]{scroll-margin-top:64px}
 /* ============ 動画で学ぶ ============ */
 .videos{background:linear-gradient(180deg,#fff,#faf5ea)}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-/* ---- 動画で学ぶ：3つのシリーズ（左右交互） ---- */
-.vrows{display:flex;flex-direction:column;gap:26px}
-.vrow{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;background:#fff;border-radius:18px;padding:24px;box-shadow:0 14px 30px -20px rgba(60,40,10,.5)}
-.vrow.rev .vmedia{order:2}
-.vmedia{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;cursor:pointer;background:#222;box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}
-.vmedia img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.vmedia:hover img{transform:scale(1.05)}
-.vmedia.phg{background:linear-gradient(135deg,var(--c1,#9fd8b4),var(--c2,#3dbb6d))}
-.vmedia.soon{cursor:default;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;letter-spacing:.1em}
-.vmedia::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));pointer-events:none}
-.vmedia .vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;z-index:2;transition:.25s}
-.vmedia:hover .vp{transform:translate(-50%,-50%) scale(1.12)}
-.vmedia .vp svg{width:26px;height:26px;fill:var(--green-d);margin-left:4px}
-.vbody .vno{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--c,#3dbb6d);padding:4px 14px;border-radius:999px}
-.vbody h3{font-size:25px;letter-spacing:.05em;margin:10px 0 4px;line-height:1.35;color:#33281f}
-.vbody .vvt{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px}
-.vbody p{font-size:15px;line-height:1.9;white-space:pre-wrap;margin:8px 0 20px;color:var(--ink)}
-.tile[data-vid]{cursor:pointer}
-.vhub{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.vhubc{display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border-radius:14px;padding:20px;border-top:6px solid var(--c);box-shadow:0 12px 24px -16px rgba(60,40,10,.5);transition:.25s}
-.vhubc:hover{transform:translateY(-4px)}
-.vhubc b{font-size:18px;letter-spacing:.04em}
-.vhubc small{font-size:12.5px;color:var(--ink2);line-height:1.7}
-.vhubc em{font-style:normal;font-size:12px;font-weight:700;color:var(--c)}
-.vgenre{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
-.vgenre button{padding:7px 16px;border-radius:999px;border:1.5px solid #bcd0c0;color:var(--ink2);font-weight:700;font-size:13px;background:#fff}
-.vgenre button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-/* 管理画面（動画） */
-.vstab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.vstab button{padding:10px 16px;border-radius:12px;border:2px solid var(--c);color:var(--c);font-weight:700;font-size:13.5px;background:#fff;text-align:left;line-height:1.35}
-.vstab button.on{background:var(--c);color:#fff}
-.vcfg{background:#fff;border:1.5px solid #e3dccb;border-radius:14px;padding:16px;margin-bottom:18px}
-.vcfg .vcp{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.vcfg .vcp img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#ddd}
-.vcfg textarea{width:100%;min-height:90px;font-size:14px;line-height:1.7;padding:10px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit;resize:vertical}
-.vcfg .fld{margin-bottom:12px}
-.vcfg label.lb{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
-.vcfg select{width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;background:#fff;font-family:inherit;outline:none}
-.vcfg .hint{font-size:12px;color:var(--ink2);line-height:1.7}
-.vcfg .cnt{font-size:11px;color:var(--ink2);text-align:right;margin-top:2px}
-.vcfg .adm-h{font-size:15px}
-.arow select{max-width:170px;font-size:13px;padding:8px;border:1.5px solid #d9cfbd;border-radius:8px;background:#fff}
-.vstar{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#f59a2e;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
-
 .vitem{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:16/10;box-shadow:0 12px 26px -14px rgba(0,0,0,.5);background:#222}
 .vitem img{width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:saturate(1.05)}
 .vitem:hover img{transform:scale(1.07)}
@@ -206,30 +148,6 @@ section[id]{scroll-margin-top:64px}
 .subhead{font-size:22px;letter-spacing:.06em;margin:44px 0 16px;display:flex;align-items:center;gap:10px}
 .subhead::before{content:"";width:6px;height:24px;border-radius:3px;background:var(--green)}
 .pdflist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-/* ---- 自主トレ（資料）：横3列×縦2列、写真にタイトル入り ---- */
-.shgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sh-tile{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;box-shadow:0 12px 26px -16px rgba(60,40,10,.6);transition:.3s;background:linear-gradient(135deg,var(--c),#2b2420);padding:0}
-.sh-tile:hover{transform:translateY(-5px);box-shadow:0 20px 32px -16px rgba(60,40,10,.6)}
-.sh-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.sh-tile:hover img{transform:scale(1.07)}
-.sh-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06) 30%,rgba(0,0,0,.68));pointer-events:none}
-.sh-tile .sh-tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--c);color:#fff;font-size:11.5px;font-weight:700;padding:3px 12px;border-radius:999px;letter-spacing:.06em}
-.sh-tile .sh-cnt{position:absolute;right:12px;top:12px;z-index:2;background:rgba(255,255,255,.92);color:var(--green-d);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
-.sh-tile .sh-cnt.off{color:#8a7f6e}
-.sh-tile .sh-title{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-size:26px;font-weight:900;letter-spacing:.06em;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.65)}
-.sh-tile .sh-nophoto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.35}
-.sh-tile .sh-nophoto svg{width:56px;height:56px}
-@container fr (max-width:1080px){.sh-tile .sh-title{font-size:21px}}
-.shadm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:780px;margin-bottom:8px}
-.shadm-it{background:#fff;border:1.5px solid #e3dccb;border-radius:12px;padding:8px}
-.shadm-ph{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--c),#2b2420);margin-bottom:8px}
-.shadm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shadm-ph b{position:absolute;z-index:2;left:8px;bottom:6px;color:#fff;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.shadm-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
-.shadm-ph i{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px;opacity:.8}
-.shadm-m{font-size:11.5px;color:var(--ink2);margin-bottom:6px}
-.shadm-it .btn-sub{display:inline-block;margin:0 4px 4px 0;cursor:pointer}
-
 .pdfrow{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 10px 22px -16px rgba(60,40,10,.5);display:flex;align-items:center;gap:14px;border-left:6px solid var(--c,#3dbb6d)}
 .pdfrow .pn{font-weight:700;font-size:15px;min-width:7.5em}
 .pdfrow .pn small{display:block;font-weight:400;font-size:11px;color:var(--ink2)}
@@ -249,96 +167,7 @@ section[id]{scroll-margin-top:64px}
 .col{background:#fff;border-radius:10px;padding:22px;box-shadow:0 10px 24px -16px rgba(60,40,10,.4)}
 .col small{color:var(--green-d);font-weight:700;font-size:11px;letter-spacing:.08em}
 .col b{display:block;margin:6px 0;font-size:16px}
-.col{padding:18px 20px}
-.col b{margin:4px 0 6px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.col p{font-size:13px;color:var(--ink2);white-space:pre-wrap;word-break:break-word;line-height:1.85;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-/* ---- 本みたいに読む（雑誌リーダー） ---- */
-html.rd-open,html.rd-open body{overflow:hidden}
-.rd-open-wrap{margin:-2px 0 22px}
-.rd-open-wrap .btn-green{font-size:14px;padding:13px 26px}
-.rd{position:fixed;inset:0;z-index:500;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:0;background:radial-gradient(circle at 50% 38%,#fff9ea,#efe2c4 75%)}
-.rd-back{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;z-index:520;display:inline-flex;align-items:center;gap:6px;background:#2b2420;color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);border:0;cursor:pointer;font-family:inherit}
-.rd-back:hover{background:#000}
-.rd-prog{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:520;background:rgba(43,36,32,.85);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px;letter-spacing:.08em;pointer-events:none}
-.rd-hint{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 54px);transform:translateX(-50%);z-index:520;font-size:12.5px;font-weight:700;color:#6b5d4c;background:rgba(255,255,255,.9);padding:7px 16px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap}
-.rd-hint.hide{opacity:0}
-.rd-track{position:relative;width:100%}
-.rd-stage{position:sticky;top:0;width:100%;overflow:hidden}
-.rd-book{position:absolute;left:50%;top:50%;width:calc(var(--pw)*2);height:var(--ph);margin-left:calc(var(--pw)*-1);margin-top:calc(var(--ph)*-.5 + 16px);perspective:calc(var(--pw)*4.2)}
-.rd-book.single{width:var(--pw);margin-left:calc(var(--pw)*-.5)}
-.rd-base{position:absolute;left:0;top:0;width:50%;height:100%;background:linear-gradient(90deg,#f3ead6,#e6dabf);border-radius:6px 0 0 6px;box-shadow:inset -10px 0 16px -10px rgba(0,0,0,.3);opacity:0;z-index:0}
-.rd-end{position:absolute;left:50%;top:0;width:50%;height:100%;z-index:1;overflow:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.45);border-radius:0 6px 6px 0}
-.rd-book.single .rd-end{left:0;width:100%;border-radius:6px}
-.rd-book.single .rd-base{display:none}
-.rd-leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
-.rd-book.single .rd-leaf{left:0;width:100%}
-.rd-face{position:absolute;inset:0;overflow:hidden;background:#fffdf7;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 18px 40px -14px rgba(0,0,0,.45)}
-.rd-face.front{border-radius:0 6px 6px 0}
-.rd-face.back{transform:rotateY(180deg);border-radius:6px 0 0 6px}
-.rd-book.single .rd-face.front{border-radius:6px}
-.rd-face::after{content:"";position:absolute;inset:0;background:#2b1a0a;pointer-events:none;z-index:5}
-.rd-face.front::after{opacity:var(--shf,0)}
-.rd-face.back::after{opacity:var(--shb,.28)}
-.rd-face.front::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;background:linear-gradient(90deg,rgba(60,40,10,.22),transparent);z-index:4;pointer-events:none}
-.rd-face.back::before{content:"";position:absolute;right:0;top:0;bottom:0;width:7%;background:linear-gradient(270deg,rgba(60,40,10,.22),transparent);z-index:4;pointer-events:none}
-.rd-probe{position:fixed;left:-99999px;top:0;width:var(--pw);height:var(--ph);visibility:hidden;pointer-events:none}
-.pg{position:absolute;inset:0;overflow:hidden;font-size:calc(var(--u)*14px);line-height:1.9;color:#2b2420;background:#fffdf7}
-.pg-blank{background:#f6efe0}
-.pg .pn{position:absolute;bottom:3.4%;font-size:calc(var(--u)*12px);font-weight:700;color:#6b5d4c}
-.pg .pn.L{left:7%}.pg .pn.R{right:7%}
-.pg-cover{background:#fff7e8}
-.pg-cover .cv-stripe{position:absolute;left:0;right:0;bottom:0;height:46%;background:repeating-linear-gradient(135deg,#ffb3c7 0 calc(var(--u)*7px),#fff0f4 calc(var(--u)*7px) calc(var(--u)*14px));clip-path:polygon(0 34%,100% 0,100% 100%,0 100%)}
-.pg-cover .cv-pen{position:absolute;left:-6%;top:3%;width:84%;height:auto}
-.pg-cover .cv-ribbon{position:absolute;right:7%;top:22%;background:#2b2420;color:#fff;font-weight:900;font-size:calc(var(--u)*13px);letter-spacing:.12em;padding:calc(var(--u)*6px) calc(var(--u)*18px);clip-path:polygon(0 0,100% 10%,100% 90%,0 100%);transform:rotate(-3deg)}
-.pg-cover .cv-t{position:absolute;left:8%;right:4%;top:31%}
-.pg-cover .cv-t1{display:inline-block;font-size:calc(var(--u)*27px);font-weight:900;background:linear-gradient(transparent 58%,#ffe94d 58%);padding:0 calc(var(--u)*4px)}
-.pg-cover .cv-t2{display:block;font-size:calc(var(--u)*74px);font-weight:900;line-height:1.1;color:#fff;-webkit-text-stroke:calc(var(--u)*3px) #2b2420;paint-order:stroke fill;text-shadow:calc(var(--u)*5px) calc(var(--u)*5px) 0 #ff8fb1;margin-top:calc(var(--u)*4px);white-space:nowrap}
-.pg-cover .cv-sub{margin-top:calc(var(--u)*14px);font-size:calc(var(--u)*14px);font-weight:700}
-.pg-cover .cv-foot{position:absolute;left:8%;bottom:5%;font-size:calc(var(--u)*12px);font-weight:700;background:rgba(255,253,247,.85);padding:calc(var(--u)*4px) calc(var(--u)*12px);border-radius:99px}
-.pg-title{background:var(--b)}
-.pg-title .tp-stripe{position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-linear-gradient(135deg,var(--a) 0 calc(var(--u)*6px),transparent calc(var(--u)*6px) calc(var(--u)*12px));opacity:.35;clip-path:polygon(0 40%,100% 0,100% 100%,0 100%)}
-.pg-title .tp-kicker{position:absolute;left:9%;top:6%;font-size:calc(var(--u)*12px);font-weight:700;letter-spacing:.14em;color:#6b5d4c}
-.pg-title .tp-num{position:absolute;left:7%;top:10%;font-size:calc(var(--u)*116px);font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:calc(var(--u)*3px) #2b2420;paint-order:stroke fill;text-shadow:calc(var(--u)*6px) calc(var(--u)*6px) 0 var(--a)}
-.pg-title .tp-h{position:absolute;left:9%;right:9%;top:40%;margin:0;font-weight:900;line-height:1.55;color:#2b2420}
-.pg-title .tp-h span{background:linear-gradient(transparent 62%,var(--hl) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 calc(var(--u)*4px)}
-.pg-title .tp-date{position:absolute;left:9%;bottom:9%;font-size:calc(var(--u)*12px);font-weight:700;background:#fffdf7;padding:calc(var(--u)*4px) calc(var(--u)*12px);border-radius:99px}
-.pg-title .tp-side{position:absolute;right:5%;top:7%;writing-mode:vertical-rl;font-size:calc(var(--u)*12px);font-weight:700;letter-spacing:.3em;color:#6b5d4c}
-.pg-body .bp-corner{position:absolute;right:0;top:0;width:22%;aspect-ratio:1;background:var(--b);clip-path:polygon(0 0,100% 0,100% 100%)}
-.pg-body .bp-head{position:absolute;left:8%;right:20%;top:5.5%;display:flex;align-items:center;gap:calc(var(--u)*10px);font-weight:900}
-.pg-body .bp-head .n{flex:none;font-size:calc(var(--u)*12px);background:var(--a);color:#fff;border-radius:99px;padding:calc(var(--u)*2px) calc(var(--u)*10px);letter-spacing:.06em}
-.pg-body .bp-head .t{font-size:calc(var(--u)*12.5px);color:#6b5d4c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pg-body .rbd{position:absolute;left:8%;right:8%;top:14%;bottom:10%;overflow:hidden}
-.pg-body .rtx{font-size:calc(var(--u)*14.5px);line-height:2.05;white-space:pre-wrap;word-break:break-word;text-align:justify}
-.pg-body mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:700}
-.pg-body .bp-line{position:absolute;left:8%;right:8%;bottom:8.2%;border-top:calc(var(--u)*2px) dotted var(--a)}
-.pg-fill{background:var(--b)}
-.pg-fill .ff-dots{position:absolute;inset:0;background-image:radial-gradient(var(--a) calc(var(--u)*2.2px),transparent calc(var(--u)*2.6px));background-size:calc(var(--u)*22px) calc(var(--u)*22px);opacity:.4}
-.pg-fill .ff-card{position:absolute;left:10%;right:10%;top:34%;background:#fffdf7;border-radius:calc(var(--u)*18px);padding:calc(var(--u)*26px) calc(var(--u)*18px);text-align:center;box-shadow:calc(var(--u)*6px) calc(var(--u)*6px) 0 var(--a);border:calc(var(--u)*2px) solid #2b2420}
-.pg-fill .ff-card svg{width:calc(var(--u)*40px);height:auto;margin-bottom:calc(var(--u)*6px)}
-.pg-fill .ff-card .q{font-size:calc(var(--u)*19px);font-weight:900;line-height:1.6}
-.pg-end{background:#fff7e8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--u)*12px)}
-.pg-end svg{width:calc(var(--u)*46px);height:auto}
-.pg-end .e1{font-size:calc(var(--u)*32px);font-weight:900}
-.pg-end .e2{font-size:calc(var(--u)*13px);color:#6b5d4c;line-height:1.9}
-.pg-end .btn-green{font-size:calc(var(--u)*13px);padding:calc(var(--u)*12px) calc(var(--u)*22px)}
-
-.colarch-wrap{display:flex;justify-content:center;margin-top:22px}
-.colarch-wrap .btn-green{font-size:14px;padding:15px 30px}
-.carch{background:#fff;border:1.5px solid #e3dccb;border-radius:12px;padding:12px 14px;margin-bottom:10px}
-.carch .ct{font-weight:700;font-size:15px;line-height:1.5}
-.carch .cb{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:4px 0 10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;word-break:break-word}
-.carch .cbtn{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.carch .cbtn .lbl{font-size:12px;color:var(--ink2);font-weight:700;margin-left:6px}
-.carch input[type=text],.carch textarea{width:100%;font-size:14px;padding:9px 11px;border:1.5px solid #d9cfbd;border-radius:9px;font-family:inherit;margin-bottom:8px}
-.carch textarea{min-height:120px;line-height:1.7;resize:vertical}
-.cmove{background:#fff8ec;border:1.5px solid #f3d9a6;border-radius:12px;padding:14px 16px;margin:0 0 16px;max-width:780px}
-.cmove p{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:0 0 10px}
-.col .colmore{margin-top:8px;padding:0;background:none;border:0;color:var(--green-d);font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.col .colmore::after{content:"▼";font-size:9px;transition:transform .2s}
-.col .colmore:hover{text-decoration:underline}
-.col.open b{-webkit-line-clamp:unset;display:block;overflow:visible}
-.col.open p{-webkit-line-clamp:unset;display:block;overflow:visible}
-.col.open .colmore::after{transform:rotate(180deg)}
+.col p{font-size:13px;color:var(--ink2);white-space:pre-wrap;word-break:break-word;line-height:1.85}
 
 /* ============ よくある質問 ============ */
 .faq details{background:#fff;border-radius:10px;margin-bottom:10px;box-shadow:0 8px 18px -14px rgba(60,40,10,.4);overflow:hidden}
@@ -476,9 +305,6 @@ html.rd-open,html.rd-open body{overflow:hidden}
 .mbox .mm{position:relative;aspect-ratio:16/9;background:#1e1e1e;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
 .mbox .mm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .mbox .mm video{position:absolute;inset:0;width:100%;height:100%;background:#000}
-.mbox .mm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.ytlink{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--green-d);text-decoration:underline}
-.vempty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:30px 0}
 .mbox .mm .soonmsg{position:relative;text-align:center;font-weight:700}
 .mbox .mm .soonmsg svg{width:46px;height:46px;fill:#fff;opacity:.9;display:block;margin:0 auto 6px}
 .mbox .mb{padding:20px 22px 24px}
@@ -531,21 +357,9 @@ html.rd-open,html.rd-open body{overflow:hidden}
   .sec-head{align-items:center}
   .btn-green{font-size:11px;padding:9px 14px}
   .cards{grid-template-columns:repeat(2,1fr);gap:12px}
-  .shgrid{gap:8px}
-  .sh-tile{aspect-ratio:3/4;border-radius:10px}
-  .sh-tile .sh-title{font-size:14px;left:8px;right:8px;bottom:8px}
-  .sh-tile .sh-tag{font-size:9px;left:6px;top:6px;padding:2px 7px}
-  .sh-tile .sh-cnt{font-size:9px;right:6px;top:auto;bottom:auto;display:none}
-  .shadm{grid-template-columns:repeat(2,1fr)}
   .card .lb{font-size:12px;padding:7px 4px}
   .card .tx{font-size:11px;padding:10px 6px 12px}
   .vgrid{grid-template-columns:1fr 1fr;gap:12px}
-  .vrow{grid-template-columns:1fr;gap:16px;padding:14px}
-  .vrow.rev .vmedia{order:0}
-  .vbody h3{font-size:20px}
-  .vbody p{font-size:14px}
-  .vmedia .vp{width:52px;height:52px}
-  .vhub{grid-template-columns:1fr}
   .vitem .vp{width:40px;height:40px}.vitem .vp svg{width:16px;height:16px}
   .vitem .vt{font-size:11px;left:10px;right:10px;bottom:8px}
   .subhead{font-size:18px;margin:30px 0 12px}
@@ -650,18 +464,17 @@ html.rd-open,html.rd-open body{overflow:hidden}
     <section class="sec" id="training">
       <div class="sec-head">
         <div><span class="sec-kicker">＼ 目的別に選ぶ ／</span><h2>おすすめトレーニング</h2></div>
-        <button class="btn-green" type="button" data-tp-all>すべてのトレーニングを見る<svg class="i"><use href="#i-arrow"/></svg></button>
+        <a class="btn-green" href="#videos">すべてのトレーニングを見る<svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="purpose-type-switch" id="tpSwitch" style="margin-bottom:18px"></div>
       <div class="cards" id="cards"></div>
     </section>
 
     <!-- 動画で学ぶ -->
     <section class="sec videos" id="videos">
       <div class="sec-head"><div><span class="sec-kicker">＼ 見ながらいっしょに ／</span><h2>動画で学ぶ</h2></div></div>
-      <div class="vrows" id="vgrid"></div>
+      <div class="vgrid" id="vgrid"></div>
       <h3 class="subhead" id="pdfs">自主トレ（資料）</h3>
-      <div class="shgrid" id="pdflist"></div>
+      <div class="pdflist" id="pdflist"></div>
     </section>
 
     <!-- コラム（カフェのバナー） -->
@@ -674,7 +487,6 @@ html.rd-open,html.rd-open body{overflow:hidden}
     <section class="sec" id="columns">
       <div class="sec-head"><div><span class="sec-kicker">＼ 知って、続ける ／</span><h2>コラム</h2></div></div>
       <div class="cols" id="colsBox"></div>
-      <div class="colarch-wrap"><button class="btn-green" type="button" data-colarch>知って得するコラム集を見る！<svg class="i"><use href="#i-arrow"/></svg></button></div>
     </section>
 
     <!-- よくある質問 -->
@@ -754,8 +566,33 @@ function thumb(t,cls){
 }
 const gradStyle = t => `--c1:${t.color}cc;--c2:${t.color}`;
 
-/* ---------- 動画で学ぶ ---------- */
+/* ---------- おすすめトレーニング（目的別のカード） ---------- */
+const badge = (ok,icon,label)=>`<span class="bd ${ok?'':'off'}"><svg class="i"><use href="#${icon}"/></svg>${label}</span>`;
+$('#cards').innerHTML = TRAININGS.map((t,i)=>`
+  <button class="card" type="button" data-id="${t.id}" style="animation-delay:${.12*i+.5}s">
+    <div class="im ${t.img?'':'phg'}" style="${t.img?'':gradStyle(t)}">${thumb(t)}</div>
+    <div class="lb" style="background:${t.color}"><svg class="i"><use href="#${t.icon}"/></svg>${t.name}</div>
+    <div class="tx">${t.caption}</div>
+    <div class="bds">${badge(!!t.video,'i-play','動画')}${badge(t.pdf.length>0,'i-pdf','資料')}</div>
+  </button>`).join('');
 
+/* ---------- 動画で学ぶ ---------- */
+$('#vgrid').innerHTML = TRAININGS.map(t=>`
+  <div class="vitem ${t.img?'':'phg'}" data-id="${t.id}" data-view="video" role="button" tabindex="0" style="${t.img?'':gradStyle(t)}">
+    ${t.img?`<img alt="${t.name}" src="${src(t.img)}">`:`<svg class="i big"><use href="#${t.icon}"/></svg>`}
+    ${t.video?'':'<span class="soon">準備中</span>'}
+    <span class="vp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+    <div class="vt">${t.name}<small>${t.caption.replace(/<br>/g,' ')}</small></div>
+  </div>`).join('');
+
+/* ---------- 自主トレ（資料） ---------- */
+$('#pdflist').innerHTML = TRAININGS.map(t=>`
+  <div class="pdfrow" style="--c:${t.color}">
+    <div class="pn">${t.name}<small>${t.caption.replace(/<br>/g,' ')}</small></div>
+    ${t.pdf.length
+      ? `<div class="pb">${t.pdf.map((p,i)=>`<button class="pbtn" type="button" data-pdf="${t.id}:${i}"><svg class="i"><use href="#i-pdf"/></svg>${p.title||'資料を開く'}</button>`).join('')}</div>`
+      : `<span class="soonmsg2">資料は準備中です</span>`}
+  </div>`).join('');
 
 /* ---------- PDFを開く／保存する ---------- */
 async function openPdf(url){
@@ -840,7 +677,7 @@ function openModal(item,view){
   ({choice:viewChoice,video:viewVideo,pdf:viewPdf}[view||'choice'])(item);
   $('#modal').classList.add('open');
 }
-function closeModal(){ $('#modal').classList.remove('open'); const v=$('#mbox video'); if(v)v.pause(); if($('#mbox iframe')) $('#mbox').innerHTML=''; }
+function closeModal(){ $('#modal').classList.remove('open'); const v=$('#mbox video'); if(v)v.pause(); }
 $('#modal').addEventListener('click',e=>{
   if(e.target.id==='modal')return closeModal();
   const b=e.target.closest('[data-act]'); if(!b||!cur)return;
@@ -852,24 +689,11 @@ $('#modal').addEventListener('click',e=>{
   else if(act==='openpdf')openPdf(cur.pdf[+b.dataset.i].url);
   else if(act==='dlpdf')downloadPdf(cur.pdf[+b.dataset.i].url,cur.pdf[+b.dataset.i].title);
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-vid]')){ e.preventDefault(); openVideoItem(e.target.dataset.vid); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); });
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pdf]');
   if(p){ const [id,i]=p.dataset.pdf.split(':'); const t=TRAININGS.find(x=>x.id===id); openModal(t,'pdf'); return; }
-  const sh=e.target.closest('[data-sh]');
-  if(sh){ const S=SHIRYO.find(x=>x.key===sh.dataset.sh); if(S) openPage('purpose',{type:S.type,cat:S.cat||undefined}); return; }
-  const tsw=e.target.closest('[data-tp-type]');
-  if(tsw){ tpType=tsw.dataset.tpType; renderTrainingCards(); return; }
-  if(e.target.closest('[data-tp-all]')){ openPage('purpose',{type:tpType}); return; }
-  const tpc=e.target.closest('[data-tp-card]');
-  if(tpc){ openPage('purpose',{type:tpType,cat:tpc.dataset.tpCard}); return; }
-  if(e.target.closest('[data-colarch]')){ openColumnArchive(); return; }
-  if(e.target.closest('[data-colbook]')){ openColumnBook(); return; }
-  const vs=e.target.closest('[data-vsec]');
-  if(vs){ openVideoSec(+vs.dataset.vsec, vs.dataset.from); return; }
-  const c=e.target.closest('.card,.vitem,.vmedia,.tile[data-vid]');
-  if(c&&c.dataset.vid){ openVideoItem(c.dataset.vid); return; }
-  if(c&&!c.dataset.id) return;
+  const c=e.target.closest('.card,.vitem');
   if(c){
     const t=TRAININGS.find(x=>x.id===c.dataset.id);
     if(c.classList.contains('card')&&t&&t.id==='sports'){ openPage('sports'); return; }
@@ -947,6 +771,33 @@ const isPdfFile = f => f.type==='application/pdf' || /\.pdf$/i.test(f.name);
 const isImageFile = f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name);
 // 一覧・タイル用の画像：登録した画像 → 動画ならYouTubeの画像 → 資料が画像ならその画像
 const itemThumb = it => safeUrl(it.image_url) || (it.kind==='video' ? ytThumb(it.video_url) : (isImageUrl(it.pdf_url) ? safeUrl(it.pdf_url) : ''));
+// 動画の①目的別・②動画でわかるの表示設定（body列に保存。既存の動画データは従来のpage/categoryを初期値として扱う）
+function videoDisplayMeta(it){
+  if(it.kind!=='video') return null;
+  try{ const v=JSON.parse(it.body||''); return v&&v.__videoDisplay?v.__videoDisplay:null; }catch(e){ return null; }
+}
+function videoDisplayState(it){
+  const m=videoDisplayMeta(it);
+  return {
+    purpose:m?!!m.purpose:it.page==='purpose',
+    video:m?!!m.video:it.page==='video',
+    daily:!!it.daily||it.page==='daily',
+    purposeType:m&&m.purposeType?m.purposeType:(it.purpose_type||'strength'),
+    purposeCategory:m&&m.purposeCategory?m.purposeCategory:(it.category||'頭・首')
+  };
+}
+function videoBodyWithDisplay(it,state){
+  let body={};
+  try{ const old=JSON.parse(it.body||''); if(old&&typeof old==='object'&&!Array.isArray(old)) body=old; }catch(e){}
+  body.__videoDisplay=state;
+  return JSON.stringify(body);
+}
+function isShownVideo(it,where){
+  if(it.kind!=='video') return false;
+  const st=videoDisplayState(it);
+  return !!st[where];
+}
+
 
 /* ---- YouTube ---- */
 function ytId(u){
@@ -990,9 +841,6 @@ async function loadItems(force){
     if(error) throw error;
     ITEMS=data||[];
   }catch(e){ ITEMS=[]; ITEMS_ERR=(e&&e.message)||String(e); }
-  try{ renderVideos(); }catch(e){}
-  try{ renderTrainingCards(); }catch(e){}
-  try{ renderShiryo(); }catch(e){}
   return ITEMS;
 }
 function storagePath(url){ const k='/'+CONFIG.BUCKET+'/'; const i=(url||'').indexOf(k); return i<0?'':decodeURIComponent(url.slice(i+k.length).split('?')[0]); }
@@ -1019,322 +867,16 @@ function renderTexts(){
   // コラム：保存したものがあれば、それだけを表示。なければ「準備中」の見本
   const cols=textRows('column');
   $('#colsBox').innerHTML = cols.length
-    ? cols.map(r=>`<div class="col"><small>${TEXTS.column.slotLabel(r.sort_order)}</small><b>${esc(r.title)}</b><p>${esc(r.body||'')}</p><button class="colmore" type="button">続きを見る</button></div>`).join('')
+    ? cols.map(r=>`<div class="col"><small>${TEXTS.column.slotLabel(r.sort_order)}</small><b>${esc(r.title)}</b><p>${esc(r.body||'')}</p></div>`).join('')
     : [1,2,3].map(n=>`<div class="col"><small>${TEXTS.column.slotLabel(n)}</small><b>${['はじめの一歩は、短い時間から','続けるための、ちいさな工夫','からだのサインに気づくために'][n-1]}</b><p>準備中です。公開までしばらくお待ちください。</p></div>`).join('');
   // 質問：保存したものがあれば、それだけを表示。なければ、初期の3つ
   const qs=textRows('faq');
   const list = qs.length ? qs.map(r=>({q:r.title,a:r.body||''})) : FAQ_DEFAULT;
   $('#faqBox').innerHTML = list.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('');
-  fitCols();
 }
-
-/* ---- コラム集（過去のコラム）----
-   保存：page='columnarch' / kind='text' / category=コラム集へ移した日時(ISO) / sort_order=もとの枠(1〜3) */
-const archRows=()=>(ITEMS||[]).filter(i=>i.page==='columnarch'&&i.kind==='text');
-const archBatches=()=>{ const m=new Map(); archRows().forEach(r=>{ const k=r.category||''; if(!m.has(k)) m.set(k,[]); m.get(k).push(r); });
-  return [...m.entries()].sort((a,b)=>a[0]<b[0]?1:-1).map(([k,v])=>[k,v.sort((a,b)=>a.sort_order-b.sort_order)]); };
-const fmtBatch=iso=>{ const d=new Date(iso); return isNaN(d)?'':`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`; };
-const colCard=r=>`<div class="col"><small>COLUMN 0${r.sort_order||1}</small><b>${esc(r.title)}</b><p>${esc(r.body||'')}</p><button class="colmore" type="button">続きを見る</button></div>`;
-function backToColumns(){ closePage(); setTimeout(()=>{ const el=$('#columns'); if(el) el.scrollIntoView({block:'start'}); },60); }
-async function openColumnArchive(){
-  const head=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← コラムへもどる</button><h2>知って得するコラム集</h2></div>`;
-  showSub(head+`<div class="empty-sub">読み込み中…</div>`); $('#subBack').onclick=backToColumns;
-  await loadItems(true);
-  const bs=archBatches();
-  let body;
-  if(ITEMS_ERR) body=`<div class="empty-sub">準備中です。<br><small>${esc(ITEMS_ERR)}</small></div>`;
-  else if(!bs.length) body=`<div class="empty-sub">コラム集は準備中です。</div>`;
-  else body=bs.map(([k,rows])=>`<div class="sgrp" style="--c:#3dbb6d"><h3>${k?esc(fmtBatch(k))+'までのコラム':'コラム'}</h3><div class="cols">${rows.map(colCard).join('')}</div></div>`).join('');
-  const bookBtn=(!ITEMS_ERR&&bs.length)?`<div class="rd-open-wrap"><button class="btn-green" type="button" data-colbook><svg class="i"><use href="#i-book"/></svg>本みたいに読む</button></div>`:'';
-  $('#subpage').innerHTML=head+`<p class="sub-lead">これまでに紹介したコラムを、いつでも読み返せます。</p>`+bookBtn+body;
-  $('#subBack').onclick=backToColumns;
-  fitCols();
-}
-/* ---- 本みたいに読む：雑誌のように、スクロールでページがめくれるリーダー ---- */
-const RD_PAL=[
-  {a:'#ff8fb1',b:'#ffe6ee',hl:'#ffe94d'},
-  {a:'#3fb7e8',b:'#def3fc',hl:'#ffe94d'},
-  {a:'#3dbb6d',b:'#e0f5e7',hl:'#ffe94d'},
-  {a:'#f59a2e',b:'#fdebd0',hl:'#ffe94d'}
-];
-const palStyle=p=>`--a:${p.a};--b:${p.b};--hl:${p.hl}`;
-const SPROUT_SVG='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 68V34" stroke="#7fc77f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M30 38C30 20 16 12 4 14c0 16 10 26 26 24z" fill="#a8dd8a"/><path d="M30 34c0-16 12-24 26-22 0 16-10 24-26 22z" fill="#6cc46b"/></svg>';
-const PENCIL_SVG='<svg class="cv-pen" viewBox="0 0 360 190" aria-hidden="true"><g transform="rotate(-22 180 95)"><g transform="translate(24,40)"><rect x="-14" width="14" height="26" rx="3" fill="#ffc9d8"/><rect width="250" height="26" fill="#3aa0e6"/><rect width="250" height="9" fill="#86c9f4"/><polygon points="250,0 304,13 250,26" fill="#f6dcb0"/><polygon points="284,8 304,13 284,18" fill="#2b2420"/></g><g transform="translate(46,98)"><rect x="-14" width="14" height="26" rx="3" fill="#ffc9d8"/><rect width="250" height="26" fill="#66c26a"/><rect width="250" height="9" fill="#a4e0a0"/><polygon points="250,0 304,13 250,26" fill="#f6dcb0"/><polygon points="284,8 304,13 284,18" fill="#2b2420"/></g></g></svg>';
-const rdTx=(t,first)=>{ let e=esc(t); if(first){ const m=e.match(/^[^。\n]{4,}?。/); if(m) e=`<mark>${m[0]}</mark>`+e.slice(m[0].length); } return e; };
-const rdPn=(idx,single)=>`<span class="pn ${(!single&&idx%2===1)?'L':'R'}">${idx}</span>`;
-const rdCover=n=>`<div class="pg pg-cover"><div class="cv-stripe"></div>${PENCIL_SVG}<div class="cv-ribbon">COLUMN BOOK</div><div class="cv-t"><span class="cv-t1">知って得する</span><span class="cv-t2">コラム集</span><div class="cv-sub">これまでのコラムを、一冊に。</div></div><div class="cv-foot">みんなの自主トレ ／ 全${n}本</div></div>`;
-const rdTitle=(c,ci,pal,idx,single)=>{ const L=(c.title||'').length, fs=L<=12?36:L<=24?30:24;
-  return `<div class="pg pg-title" style="${palStyle(pal)}"><div class="tp-stripe"></div><div class="tp-kicker">＼ COLUMN ／</div><div class="tp-num">${String(ci+1).padStart(2,'0')}</div><h3 class="tp-h" style="font-size:calc(var(--u)*${fs}px)"><span>${esc(c.title)}</span></h3>${c.date?`<div class="tp-date">${esc(c.date)}号</div>`:''}<div class="tp-side">知って得するコラム集</div>${rdPn(idx,single)}</div>`; };
-const rdBody=(c,ci,pal,text,first,idx,single)=>`<div class="pg pg-body" style="${palStyle(pal)}"><div class="bp-corner"></div><div class="bp-head"><span class="n">${String(ci+1).padStart(2,'0')}</span><span class="t">${esc(c.title)}</span></div><div class="rbd"><div class="rtx">${rdTx(text,first)}</div></div><div class="bp-line"></div>${rdPn(idx,single)}</div>`;
-const rdFill=pal=>`<div class="pg pg-fill" style="${palStyle(pal)}"><div class="ff-dots"></div><div class="ff-card">${SPROUT_SVG}<div class="q">続けることが、<br>いちばんの近道です。</div></div></div>`;
-const rdEnd=()=>`<div class="pg pg-end">${SPROUT_SVG}<div class="e1">おわり</div><div class="e2">最後まで読んでくださって、<br>ありがとうございました。</div><button class="btn-green" type="button" data-rdback>コラム集にもどる</button></div>`;
-function rdPaginate(body,fits){
-  const out=[]; let rest=String(body||'').replace(/\r/g,'').trim(), first=true;
-  while(rest.length){
-    if(fits(rest,first)){ out.push(rest); break; }
-    let lo=1, hi=rest.length;
-    while(lo<hi){ const mid=(lo+hi+1)>>1; if(fits(rest.slice(0,mid),first)) lo=mid; else hi=mid-1; }
-    let cut=lo; const seg=rest.slice(0,cut), k=Math.max(seg.lastIndexOf('\n'),seg.lastIndexOf('。'),seg.lastIndexOf('、'));
-    if(k>0&&k>cut-90) cut=k+1;
-    out.push(rest.slice(0,cut).trim()); rest=rest.slice(cut).trim(); first=false;
-  }
-  return out.length?out:[''];
-}
-function openColumnBook(){
-  const flat=[]; archBatches().forEach(([k,rows])=>rows.forEach(r=>flat.push({title:r.title||'',body:r.body||'',date:k?fmtBatch(k):''})));
-  if(!flat.length) return;
-  const rd=document.createElement('div'); rd.className='rd'; rd.tabIndex=-1; rd.setAttribute('role','dialog'); rd.setAttribute('aria-label','コラム集（本みたいに読む）');
-  rd.innerHTML='<button class="rd-back" type="button" data-rdback>← 戻る</button><div class="rd-hint">スクロールすると、ページがめくれます ↓</div><div class="rd-prog"></div><div class="rd-track"><div class="rd-stage"><div class="rd-book"></div></div></div>';
-  document.body.appendChild(rd); document.documentElement.classList.add('rd-open');
-  const stage=$('.rd-stage',rd), track=$('.rd-track',rd), book=$('.rd-book',rd), prog=$('.rd-prog',rd), hint=$('.rd-hint',rd);
-  let leaves=0, step=1, single=true, leafEls=[], base=null, pwPx=0, snapping=false, idleT, resizeT, closed=false;
-
-  function build(keepIdx){
-    const sh=rd.clientHeight, sw=rd.clientWidth;
-    single=!(sw>=900&&document.body.dataset.view!=='sp');
-    let ph,pw,u;
-    if(!single){ ph=Math.max(340,Math.min(sh-112,(sw-40)/2*4/3)); pw=ph*0.75; u=pw/480; }
-    else{ ph=Math.max(300,sh-124); pw=Math.min(sw-24,520,ph*0.8); u=pw/360; }
-    pwPx=pw; stage.style.height=sh+'px';
-    const vars=`--pw:${pw}px;--ph:${ph}px;--u:${u}`;
-    book.className='rd-book'+(single?' single':''); book.style.cssText=vars;
-    // ページの文字量をはかって、ページごとに分ける
-    const probe=document.createElement('div'); probe.className='rd-probe'; probe.style.cssText=vars;
-    probe.innerHTML=rdBody({title:''},0,RD_PAL[0],'',true,1,single); document.body.appendChild(probe);
-    const tx=$('.rtx',probe), bd=$('.rbd',probe);
-    const pages=[rdCover(flat.length)];
-    flat.forEach((c,ci)=>{
-      const pal=RD_PAL[ci%RD_PAL.length];
-      if(!single&&pages.length%2===0) pages.push(rdFill(pal));
-      pages.push(rdTitle(c,ci,pal,pages.length,single));
-      rdPaginate(c.body,(t,first)=>{ tx.innerHTML=rdTx(t,first); return tx.offsetHeight<=bd.clientHeight; })
-        .forEach((t,k)=>pages.push(rdBody(c,ci,pal,t,k===0,pages.length,single)));
-    });
-    if(!single&&pages.length%2===1) pages.push(rdFill(RD_PAL[0]));
-    probe.remove();
-    // 本のかたちに組み立てる
-    book.innerHTML='<div class="rd-base"></div><div class="rd-end">'+rdEnd()+'</div>'; base=$('.rd-base',book);
-    leafEls=[];
-    const add=(f,b)=>{ const l=document.createElement('div'); l.className='rd-leaf'; l.innerHTML=`<div class="rd-face front">${f}</div><div class="rd-face back">${b||'<div class="pg pg-blank"></div>'}</div>`; book.appendChild(l); leafEls.push(l); };
-    if(!single){ for(let k=0;k<pages.length/2;k++) add(pages[2*k],pages[2*k+1]); }
-    else{ pages.forEach(p=>add(p,'')); }
-    leaves=leafEls.length; step=Math.max(160,Math.round(sh*0.62));
-    track.style.height=(sh+leaves*step)+'px';
-    rd.scrollTop=Math.min(leaves,Math.max(0,keepIdx||0))*step;
-    upd();
-  }
-  function upd(){
-    const p=Math.min(leaves,Math.max(0,rd.scrollTop/step));
-    leafEls.forEach((l,k)=>{
-      const t=Math.min(1,Math.max(0,p-k)), e=t<.5?2*t*t:1-2*(1-t)*(1-t);
-      l.style.transform=t===0?'':`rotateY(${(-180*e).toFixed(2)}deg)`;
-      l.style.zIndex=(t>0&&t<1)?500:(t>=1?100+k:100+leaves-k);
-      l.style.setProperty('--shf',(e*0.3).toFixed(3)); l.style.setProperty('--shb',((1-e)*0.3).toFixed(3));
-      l.style.visibility=(single&&t>=1)?'hidden':'visible';
-    });
-    if(!single){ const o=Math.min(1,p); book.style.transform=`translateX(${(-(1-o)*pwPx/2).toFixed(1)}px)`; if(base) base.style.opacity=o; }
-    else book.style.transform='';
-    const idx=Math.round(p);
-    prog.textContent=idx===0?'表紙':(idx>=leaves?'おわり':`${idx} / ${leaves-1}`);
-  }
-  function go(i){ i=Math.min(leaves,Math.max(0,i)); snapping=true; rd.scrollTo({top:i*step,behavior:'smooth'}); clearTimeout(idleT); setTimeout(()=>{ snapping=false; },600); }
-  rd.addEventListener('scroll',()=>{
-    upd(); hint.classList.add('hide');
-    if(snapping) return; clearTimeout(idleT);
-    idleT=setTimeout(()=>{ const t=Math.round(rd.scrollTop/step)*step; if(Math.abs(t-rd.scrollTop)>2) go(Math.round(rd.scrollTop/step)); },160);
-  },{passive:true});
-  function close(){ if(closed) return; closed=true; window.removeEventListener('resize',onResize); document.removeEventListener('keydown',onKey,true); clearTimeout(idleT); clearTimeout(resizeT); rd.remove(); document.documentElement.classList.remove('rd-open'); const b=$('[data-colbook]'); if(b) b.focus({preventScroll:true}); }
-  function onKey(e){
-    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); return; }
-    const idx=Math.round(rd.scrollTop/step);
-    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); go(idx+1); }
-    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); go(idx-1); }
-    else if(e.key==='Home'){ e.preventDefault(); go(0); }
-    else if(e.key==='End'){ e.preventDefault(); go(leaves); }
-  }
-  function onResize(){ clearTimeout(resizeT); resizeT=setTimeout(()=>build(Math.round(rd.scrollTop/step)),150); }
-  rd.addEventListener('click',e=>{
-    if(e.target.closest('[data-rdback]')){ close(); return; }
-    if(e.target.closest('button,a')) return;
-    const sel=window.getSelection&&window.getSelection().toString(); if(sel) return;
-    const idx=Math.round(rd.scrollTop/step);
-    go(e.clientX>rd.clientWidth*(single?0.4:0.5)?idx+1:idx-1);
-  });
-  window.addEventListener('resize',onResize); document.addEventListener('keydown',onKey,true);
-  build(0); rd.focus({preventScroll:true});
-  setTimeout(()=>hint.classList.add('hide'),6000);
-}
-
-/* コラム：ふだんは「タイトル＋2行」。切れているものだけ「続きを見る」を出す */
-function fitCols(){
-  $$('#colsBox .col, #subpage .col').forEach(c=>{
-    const p=$('p',c), t=$('b',c), btn=$('.colmore',c); if(!p||!btn||c.classList.contains('open')||!p.offsetParent) return;
-    btn.hidden = !(p.scrollHeight>p.clientHeight+1 || t.scrollHeight>t.clientHeight+1);
-  });
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('.col .colmore'); if(!b) return;
-  const open=b.closest('.col').classList.toggle('open');
-  b.textContent=open?'閉じる':'続きを見る';
-});
-let _fitT; window.addEventListener('resize',()=>{ clearTimeout(_fitT); _fitT=setTimeout(fitCols,120); });
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitCols);
 renderTexts();
 // 先に見本を表示しておき、保存した内容が読み込めたら入れ替える
 (async()=>{ try{ await loadItems(true); if(!ITEMS_ERR) renderTexts(); }catch(e){} })();
-
-/* ---- トップ「動画で学ぶ」：管理画面で登録した動画を表示（クリックで再生） ---- */
-const videoRows = () => (ITEMS||[]).filter(i=>i.kind==='video' && ytId(i.video_url));
-/* ---------- おすすめトレーニング：管理画面「① 目的別」と同じ区分（筋トレ／ストレッチ＝部位、スポーツ＝競技） ---------- */
-const TP_TYPES=[{key:'strength',label:'筋トレ'},{key:'stretch',label:'ストレッチ'},{key:'sports',label:'スポーツ'}];
-const TP_ICONS={'頭・首':'i-heart','上肢':'i-dumbbell','体幹・腰':'i-run','下肢':'i-shield'};
-let tpType='strength', tpFirst=true;
-const tpGroupItems=(type,name)=>(ITEMS||[]).filter(i=>i.page==='purpose'&&(i.purpose_type||'strength')===type&&(name==='頭・首'?['頭','首','頭・首'].includes(i.category):i.category===name));
-function renderTrainingCards(){
-  const box=$('#cards'); if(!box) return;
-  const sw=$('#tpSwitch');
-  sw.innerHTML=TP_TYPES.map(t=>`<button type="button" data-tp-type="${t.key}" class="${tpType===t.key?'on':''}">${t.label}</button>`).join('');
-  const groups=tpType==='sports'?SPORTS.map(n=>({name:n,label:n,color:'#2fb5a3',icon:'i-star'})):CATS.map(c=>({name:c.name,label:c.name==='体幹・腰'?'体幹':c.name,color:c.color,icon:TP_ICONS[c.name]||'i-run'}));
-  box.className='cards '+(tpType==='sports'?'':'c4');
-  box.innerHTML=groups.map((g,i)=>{
-    const list=tpGroupItems(tpType,g.name), first=list.map(itemThumb).find(Boolean)||'';
-    const delay=tpFirst?(.12*i+.5):(.05*i);
-    return `<button class="card" type="button" data-tp-card="${esc(g.name)}" style="animation-delay:${delay}s">
-      <div class="im ${first?'':'phg'}" style="${first?'':`--c1:${g.color}cc;--c2:${g.color}`}">${first?`<img alt="" loading="lazy" src="${esc(first)}">`:`<svg class="i"><use href="#${g.icon}"/></svg>`}</div>
-      <div class="lb" style="background:${g.color}"><svg class="i"><use href="#${g.icon}"/></svg>${esc(g.label)}</div>
-      <div class="tx">${esc(tpType==='sports'?g.label+'の自主トレ':g.label+'の'+(tpType==='stretch'?'ストレッチ':'筋トレ'))}</div>
-      <div class="bds"><span class="bd ${list.length?'':'off'}"><svg class="i"><use href="#i-pdf"/></svg>${list.length?'資料 '+list.length+'件':'準備中'}</span></div>
-    </button>`;
-  }).join('');
-  tpFirst=false;
-}
-renderTrainingCards();
-
-/* ---------- 自主トレ（資料）：管理画面「① 目的別」の登録と連動（横3列×縦2列） ----------
-   写真の差し替え：page='shiryo' / kind='text' / category=下の key / image_url=写真 */
-const SHIRYO=[
-  {key:'stretch',title:'ストレッチ',tag:'ストレッチ',type:'stretch', cat:'',        color:'#e58fc4',def:'stretch'},
-  {key:'head',   title:'頭・首',    tag:'筋トレ',    type:'strength',cat:'頭・首',  color:'#7b9ee6',def:''},
-  {key:'upper',  title:'上肢',      tag:'筋トレ',    type:'strength',cat:'上肢',    color:'#8b7bd8',def:'senior'},
-  {key:'core',   title:'体幹',      tag:'筋トレ',    type:'strength',cat:'体幹・腰',color:'#4aa3e0',def:'core'},
-  {key:'legs',   title:'下肢',      tag:'筋トレ',    type:'strength',cat:'下肢',    color:'#58b46a',def:'legs'},
-  {key:'sports', title:'スポーツ',  tag:'スポーツ',  type:'sports',  cat:'',        color:'#2fb5a3',def:'sports'}
-];
-const shiryoRow=k=>(ITEMS||[]).find(i=>i.page==='shiryo'&&i.kind==='text'&&i.category===k);
-const shiryoImg=S=>{ const r=shiryoRow(S.key); if(r&&safeUrl(r.image_url)) return r.image_url; const t=TRAININGS.find(x=>x.id===S.def); return t&&t.img?src(t.img):''; };
-const shiryoCount=S=>S.cat?tpGroupItems(S.type,S.cat).length:(ITEMS||[]).filter(i=>i.page==='purpose'&&(i.purpose_type||'strength')===S.type).length;
-function renderShiryo(){
-  const box=$('#pdflist'); if(!box) return;
-  box.innerHTML=SHIRYO.map(S=>{ const img=shiryoImg(S), n=shiryoCount(S);
-    return `<button class="sh-tile" type="button" data-sh="${S.key}" style="--c:${S.color}" aria-label="${esc(S.title)}の資料を見る">
-      ${img?`<img alt="${esc(S.title)}" loading="lazy" src="${esc(img)}">`:`<span class="sh-nophoto"><svg class="i"><use href="#i-pdf"/></svg></span>`}
-      <span class="sh-tag">${esc(S.tag)}</span><span class="sh-cnt ${n?'':'off'}">${n?'資料 '+n+'件':'準備中'}</span>
-      <span class="sh-title">${esc(S.title)}</span></button>`; }).join('');
-}
-renderShiryo();
-
-/* ---- 動画の3シリーズ ----
-   動画の保存：page='video' / kind='video'
-     purpose_type … 'daily'(①) | 'ten'(②) | 'stretch'・'strength'(③のジャンル)
-     category     … ③だけ「上半身・体幹・下半身」
-   シリーズごとの設定（説明文・トップに出す動画）：page='vsec' / kind='text' / sort_order=1〜3
-     body … 説明文 ／ category … トップに出す動画のid                                   */
-const VSEC=[
-  {n:1,no:'①',label:'毎日続けられるシリーズ',color:'#f59a2e',def:'毎日の習慣にしやすい、短くてかんたんなメニューを集めました。'},
-  {n:2,no:'②',label:'10秒だけ運動',          color:'#3f9be0',def:'たった10秒でできる、すきま時間の運動です。'},
-  {n:3,no:'③',label:'筋トレ・ストレッチ',     color:'#3dbb6d',def:'上半身・体幹・下半身に分けて、ストレッチと筋トレを紹介します。'}
-];
-const VPARTS=['上半身','体幹','下半身'];
-const VGENRES=[{key:'stretch',label:'ストレッチ'},{key:'strength',label:'筋トレ'}];
-const vTypeOf=(n,g)=>n===1?'daily':n===2?'ten':g;
-const vsecOf=it=>it.purpose_type==='daily'?1:it.purpose_type==='ten'?2:(it.purpose_type==='stretch'||it.purpose_type==='strength')?3:0;
-const isVideoItem=i=>i.page==='video'&&i.kind==='video';
-const secVideos=n=>(ITEMS||[]).filter(i=>isVideoItem(i)&&vsecOf(i)===n);
-const legacyVideos=()=>(ITEMS||[]).filter(i=>isVideoItem(i)&&!vsecOf(i));
-const vsecRow=n=>(ITEMS||[]).find(i=>i.page==='vsec'&&i.kind==='text'&&i.sort_order===n);
-const vsecDesc=n=>{ const r=vsecRow(n); return (r&&r.body&&r.body.trim())||VSEC[n-1].def; };
-const vsecFeatured=n=>{
-  const list=secVideos(n).filter(i=>ytId(i.video_url)), r=vsecRow(n);
-  return list.find(i=>String(i.id)===String(r&&r.category)) || list[0] || null;   // 未選択（または削除ずみ）なら、いちばん上の動画
-};
-const PLAY_SVG='<span class="vp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
-function renderVideos(){
-  const box=$('#vgrid'); if(!box) return;
-  box.innerHTML=VSEC.map(S=>{
-    const v=vsecFeatured(S.n), th=v?itemThumb(v):'';
-    const media=v
-      ? `<div class="vmedia ${th?'':'phg'}" data-vid="${v.id}" role="button" tabindex="0" aria-label="${esc(v.title)}を再生" style="--c1:${S.color}cc;--c2:${S.color}">${th?`<img loading="lazy" alt="" src="${esc(th)}">`:''}${PLAY_SVG}</div>`
-      : `<div class="vmedia phg soon" style="--c1:${S.color}cc;--c2:${S.color}">準備中</div>`;
-    const body=`<div class="vbody" style="--c:${S.color}">
-        <span class="vno">${S.no} シリーズ</span>
-        <h3>${esc(S.label)}</h3>
-        ${v?`<div class="vvt">▶ ${esc(v.title)}</div>`:''}
-        <p>${esc(vsecDesc(S.n))}</p>
-        <button class="btn-green" type="button" data-vsec="${S.n}">他の動画もみる<svg class="i"><use href="#i-arrow"/></svg></button>
-      </div>`;
-    return `<div class="vrow ${S.n===2?'rev':''}">${media}${body}</div>`;     // ②だけ、左に説明文・右に動画
-  }).join('');
-}
-renderVideos();
-
-/* ---- 「他の動画もみる」の一覧ページ ---- */
-const vtile=it=>{ const th=itemThumb(it);
-  return `<div class="tile" data-vid="${it.id}" role="button" tabindex="0"><div class="th">${th?`<img loading="lazy" alt="" src="${esc(th)}">`:`<svg class="i"><use href="#i-play"/></svg>`}<span class="bg v">▶ 動画</span></div><div class="tt">${esc(it.title)}</div></div>`; };
-const vtiles=(list,empty)=>list.length?`<div class="tiles">${list.map(vtile).join('')}</div>`:`<div class="empty-sub">${empty||'準備中です'}</div>`;
-function showSub(html){ $('#subpage').innerHTML=html; $('#frame').classList.add('sub'); $('#frame').scrollTop=0; window.scrollTo(0,0); }
-function backToVideos(){ closePage(); setTimeout(()=>{ const el=$('#videos'); if(el) el.scrollIntoView({block:'start'}); },60); }
-async function openVideoHub(){
-  showSub(`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>② 動画でわかる</h2></div><p class="sub-lead">見たいシリーズを選んでください。</p><div class="empty-sub">読み込み中…</div>`);
-  $('#subBack').onclick=closePage;
-  await loadItems(true);
-  $('#subpage').innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>② 動画でわかる</h2></div><p class="sub-lead">見たいシリーズを選んでください。</p>
-    <div class="vhub">${VSEC.map(S=>`<button type="button" class="vhubc" data-vsec="${S.n}" data-from="hub" style="--c:${S.color}"><b>${S.no} ${esc(S.label)}</b><small>${esc(vsecDesc(S.n))}</small><em>${secVideos(S.n).length}本の動画</em></button>`).join('')}</div>`;
-  $('#subBack').onclick=closePage;
-}
-let vPartSel='上半身', vGenreSel='all';
-async function openVideoSec(n,from){
-  const S=VSEC[n-1];
-  const backLabel=from==='hub'?'← 動画でわかる':'← 動画で学ぶへもどる';
-  const back=()=>from==='hub'?openVideoHub():backToVideos();
-  showSub(`<div class="sub-top"><button class="sub-back" type="button" id="subBack">${backLabel}</button><h2>${S.no} ${esc(S.label)}</h2></div><div class="empty-sub">読み込み中…</div>`);
-  $('#subBack').onclick=back;
-  await loadItems(true);
-  if(ITEMS_ERR){ $('#subpage').innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">${backLabel}</button></div><div class="empty-sub">準備中です。<br><small>${esc(ITEMS_ERR)}</small></div>`; $('#subBack').onclick=back; return; }
-  const head=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">${backLabel}</button><h2>${S.no} ${esc(S.label)}</h2></div><p class="sub-lead">${esc(vsecDesc(n))}</p>`;
-  const draw=()=>{
-    let body;
-    if(n!==3){
-      body=vtiles(secVideos(n),'このシリーズの動画は準備中です。');
-    }else{
-      const list=secVideos(3).filter(i=>i.category===vPartSel);
-      const tabs=`<div class="purpose-type-switch" style="margin:6px 0 16px">${VPARTS.map(p=>`<button type="button" data-vpart="${p}" class="${vPartSel===p?'on':''}">${p}</button>`).join('')}</div>`;
-      const gen=`<div class="vgenre">${[{key:'all',label:'すべて'},...VGENRES].map(g=>`<button type="button" data-vgenre="${g.key}" class="${vGenreSel===g.key?'on':''}">${g.label}</button>`).join('')}</div>`;
-      const groups=VGENRES.filter(g=>vGenreSel==='all'||vGenreSel===g.key).map(g=>`<div class="sgrp" style="--c:${g.key==='stretch'?'#3dbb6d':'#e8743b'}"><h3>${g.label}</h3>${vtiles(list.filter(i=>i.purpose_type===g.key),'準備中です')}</div>`).join('');
-      body=tabs+gen+groups;
-    }
-    $('#subpage').innerHTML=head+body;
-    $('#subBack').onclick=back;
-    $$('[data-vpart]',$('#subpage')).forEach(b=>b.onclick=()=>{ vPartSel=b.dataset.vpart; draw(); });
-    $$('[data-vgenre]',$('#subpage')).forEach(b=>b.onclick=()=>{ vGenreSel=b.dataset.vgenre; draw(); });
-  };
-  vPartSel='上半身'; vGenreSel='all';
-  draw();
-}
-
-function openVideoItem(id){
-  const it=videoRows().find(x=>String(x.id)===String(id)); if(!it) return;
-  const vid=ytId(it.video_url);
-  cur={name:it.title,color:'#3f9be0'};                  // モーダルの「閉じる」を使えるように
-  $('#mbox').innerHTML = head(it)+`
-    <div class="mm"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0&playsinline=1" title="${esc(it.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="mb">
-      <span class="tag" style="background:#3f9be0">動画で学ぶ</span>
-      <h3>${esc(it.title)}</h3>
-      <a class="ytlink" href="https://www.youtube.com/watch?v=${encodeURIComponent(vid)}" target="_blank" rel="noopener">YouTubeで開く</a>
-      <div class="note">痛みや違和感があるときは、無理をせず中止して、担当の理学療法士または医師にご相談ください。</div>
-    </div>`;
-  $('#modal').classList.add('open');
-}
 
 /* ---- 公開ページ（目的別・動画・毎日・専門家） ---- */
 function tileHtml(it,showSrc){
@@ -1347,11 +889,10 @@ function tileHtml(it,showSrc){
     <div class="tt">${esc(it.title)}${srcLabel}</div></a>`;
 }
 let publicPurposeType='strength';
-async function openPage(key,opt){
-  if(key==='video') return openVideoHub();
+async function openPage(key){
   const isPurpose=key==='purpose'||key==='stretch'||key==='sports';
   const P=isPurpose?PAGES.purpose:PAGES[key]; if(!P) return;
-  const initialType=(opt&&opt.type)||(key==='stretch'?'stretch':key==='sports'?'sports':'strength');
+  const initialType=key==='stretch'?'stretch':key==='sports'?'sports':'strength';
   if(isPurpose) publicPurposeType=initialType;
   const box=$('#subpage');
   box.innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>${isPurpose&&key==='stretch'?'ストレッチ':key==='sports'?'スポーツ':P.no+' '+P.label}</h2></div><p class="sub-lead">${isPurpose?(key==='stretch'?'ストレッチの自主トレ資料を部位ごとに探せます。':key==='sports'?'スポーツを選び、競技別の自主トレ資料を探せます。':'筋トレ・ストレッチ・スポーツを選び、資料を探せます。'):P.lead}</p><div class="empty-sub">読み込み中…</div>`;
@@ -1361,19 +902,19 @@ async function openPage(key,opt){
   let body='';
   if(ITEMS_ERR) body=`<div class="empty-sub">準備中です。<br><small>${esc(ITEMS_ERR)}</small></div>`;
   else if(key==='daily'){
-    const list=items.filter(i=>i.page==='daily'||i.daily);
+    const list=items.filter(i=>i.kind==='video'?isShownVideo(i,'daily'):(i.page==='daily'||i.daily));
     body=list.length?`<div class="tiles">${list.map(i=>tileHtml(i,true)).join('')}</div>`:'<div class="empty-sub">準備中です。公開までしばらくお待ちください。</div>';
   }else if(isPurpose){
-    let selectedSport=(opt&&opt.type==='sports'&&opt.cat)||'';
+    let selectedSport='';
     const renderPurposeList=type=>{
-      const list=items.filter(i=>i.page==='purpose'&&(i.purpose_type||'strength')===type);
+      const list=items.filter(i=>i.kind==='video'? (isShownVideo(i,'purpose')&&videoDisplayState(i).purposeType===type) : (i.page==='purpose'&&(i.purpose_type||'strength')===type));
       if(type==='sports'){
         if(!selectedSport) return `<div class="sports-grid">${SPORTS.map(sp=>`<button type="button" data-sport="${esc(sp)}">${esc(sp)}</button>`).join('')}</div>`;
-        const g=list.filter(i=>i.category===selectedSport);
+        const g=list.filter(i=>(i.kind==='video'?videoDisplayState(i).purposeCategory:i.category)===selectedSport);
         return `<button type="button" class="sports-back" data-sport-back>← スポーツ一覧にもどる</button><h3 class="subhead">${esc(selectedSport)}</h3>${g.length?`<div class="tiles">${g.map(i=>tileHtml(i,false)).join('')}</div>`:'<div class="empty-sub">このスポーツの資料は準備中です。</div>'}`;
       }
-      return CATS.map(c=>{ const g=list.filter(i=>c.name==='頭・首'?['頭','首','頭・首'].includes(i.category):i.category===c.name);
-        return `<div class="sgrp" data-cat="${esc(c.name)}" style="--c:${c.color}"><h3>${esc(c.name==='体幹・腰'?'体幹':c.name)}</h3>${g.length?`<div class="tiles">${g.map(i=>tileHtml(i,false)).join('')}</div>`:'<div class="empty-sub">準備中です</div>'}</div>`; }).join('');
+      return CATS.map(c=>{ const g=list.filter(i=>{const cat=i.kind==='video'?videoDisplayState(i).purposeCategory:i.category; return c.name==='頭・首'?['頭','首','頭・首'].includes(cat):cat===c.name;});
+        return `<div class="sgrp" style="--c:${c.color}"><h3>${esc(c.name==='体幹・腰'?'体幹':c.name)}</h3>${g.length?`<div class="tiles">${g.map(i=>tileHtml(i,false)).join('')}</div>`:'<div class="empty-sub">準備中です</div>'}</div>`; }).join('');
     };
     const selector=key==='purpose'?`<div class="purpose-type-switch"><button type="button" data-public-purpose="strength" class="${initialType==='strength'?'on':''}">筋トレ</button><button type="button" data-public-purpose="stretch" class="${initialType==='stretch'?'on':''}">ストレッチ</button><button type="button" data-public-purpose="sports" class="${initialType==='sports'?'on':''}">スポーツ</button></div>`:'';
     body=selector+`<div id="purposeItems">${renderPurposeList(initialType)}</div>`;
@@ -1389,21 +930,20 @@ async function openPage(key,opt){
       $('#purposeItems').innerHTML=renderPurposeList(publicPurposeType); bindPurposeItems();
     });
     bindPurposeItems();
-    if(opt&&opt.cat&&initialType!=='sports'){ const g=[...box.querySelectorAll('.sgrp[data-cat]')].find(x=>x.dataset.cat===opt.cat); if(g) setTimeout(()=>g.scrollIntoView({block:'start'}),30); }
     return;
   }else{
-    const list=items.filter(i=>i.page===key);
-    body=CATS.map(c=>{ const g=list.filter(i=>c.name==='頭・首'?['頭','首','頭・首'].includes(i.category):i.category===c.name);
+    const list=key==='video'?items.filter(i=>i.kind==='video'?isShownVideo(i,'video'):i.page===key):items.filter(i=>i.page===key);
+    body=CATS.map(c=>{ const g=list.filter(i=>{const cat=i.kind==='video'?videoDisplayState(i).purposeCategory:i.category; return c.name==='頭・首'?['頭','首','頭・首'].includes(cat):cat===c.name;});
       return `<div class="sgrp" style="--c:${c.color}"><h3>${esc(c.name)}</h3>${g.length?`<div class="tiles">${g.map(i=>tileHtml(i,false)).join('')}</div>`:'<div class="empty-sub">準備中です</div>'}</div>`; }).join('');
   }
   box.innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>${P.no} ${P.label}</h2></div><p class="sub-lead">${P.lead}</p>${body}`;
   $('#subBack').onclick=closePage;
 }
-function closePage(){ setTimeout(()=>{ try{fitCols()}catch(e){} },80); $('#frame').classList.remove('sub'); $('#frame').scrollTop=0; window.scrollTo(0,0); }
+function closePage(){ $('#frame').classList.remove('sub'); $('#frame').scrollTop=0; window.scrollTo(0,0); }
 $$('.feat[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 
 /* ---- 管理画面 ---- */
-const adm={open:false,signed:false,page:'purpose',purposeType:'strength',cat:'頭・首',kind:'pdf',busy:false,msg:'',msgOk:true,img:null,imgInfo:'',title:'',dailyChk:false,vsec:1,vpart:'上半身',vgenre:'stretch',vtop:false,url:'',cmsg:null};
+const adm={open:false,signed:false,page:'purpose',purposeType:'strength',cat:'頭・首',kind:'pdf',busy:false,msg:'',msgOk:true,img:null,imgInfo:'',title:'',dailyChk:false,videoEditId:null};
 // 種類・部位を切り替えても、入力ずみのタイトルとチェックが消えないようにする
 function admKeepForm(){ const t=$('#fTitle'); if(t) adm.title=t.value; const d=$('#fDaily'); if(d) adm.dailyChk=d.checked; }
 function admConfigured(){ return /^https:\/\//.test(CONFIG.SUPABASE_URL)&&CONFIG.ADMIN_EMAIL&&!CONFIG.ADMIN_EMAIL.startsWith('ここに')&&!CONFIG.SUPABASE_KEY.startsWith('ここに'); }
@@ -1455,27 +995,37 @@ function admRows(list,opt){
       </div></div>`;
   }).join('');
 }
+function admVideoRows(list){
+  if(!list.length) return '<div class="empty-sub" style="padding:16px">動画はまだありません</div>';
+  return list.map(it=>{
+    const thumb=itemThumb(it), st=videoDisplayState(it), editing=adm.videoEditId===it.id;
+    const editor=editing?`<div class="aform" style="grid-column:1/-1;margin:8px 0 12px">
+      <div class="adm-h" style="margin-top:0">掲載先を編集</div>
+      <div class="fld"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-vflag="purpose" data-id="${it.id}" ${st.purpose?'checked':''}>① 目的別に掲載</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0"><select data-vtype="${it.id}"><option value="strength" ${st.purposeType==='strength'?'selected':''}>筋トレ</option><option value="stretch" ${st.purposeType==='stretch'?'selected':''}>ストレッチ</option><option value="sports" ${st.purposeType==='sports'?'selected':''}>スポーツ</option></select>
+        <select data-vcat="${it.id}">${(st.purposeType==='sports'?SPORTS:CATS.map(c=>c.name)).map(c=>`<option value="${esc(c)}" ${st.purposeCategory===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div></div>
+      <div class="fld"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-vflag="video" data-id="${it.id}" ${st.video?'checked':''}>② 動画でわかるに掲載</label></div>
+      <div class="fld"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-vflag="daily" data-id="${it.id}" ${st.daily?'checked':''}>③ 毎日続けられるに掲載</label></div>
+      <div class="acts"><button class="btn-main" type="button" data-vsave="${it.id}">保存</button><button class="btn-sub" type="button" data-vedit-cancel="${it.id}">キャンセル</button></div></div>`:'';
+    return `<div class="arow">${thumb?`<img alt="" src="${esc(thumb)}">`:'<div class="ph">動画</div>'}<div class="nm"><b>${esc(it.title)}</b><small>動画（YouTube）・現在の掲載：${st.purpose?'① ':''}${st.video?'② ':''}${st.daily?'③':''}${(!st.purpose&&!st.video&&!st.daily)?'なし':''}</small></div><div class="acts"><button class="btn-sub" type="button" data-vedit="${it.id}">編集</button></div>${editor}</div>`;
+  }).join('');
+}
 function admTabsHtml(){
   const all=[...Object.keys(PAGES).map(k=>[k,PAGES[k]]),...Object.keys(TEXTS).map(k=>[k,TEXTS[k]])];
   return all.map(([k,P])=>`<button type="button" data-tab="${k}" class="${adm.page===k?'on':''}">${P.no} ${P.label}</button>`).join('');
 }
-function admMemoHtml(){ return `<div class="aform" style="margin-top:26px"><div class="adm-h" style="margin-top:0">接続テスト（メモを保存）</div>
-    <div class="memo-row"><input type="text" id="memoInput" placeholder="保存したい文字" maxlength="500" autocomplete="off"><button type="button" id="memoSave">保存する</button></div><div class="memo-msg" id="memoMsg"></div></div>`; }
-function admPwHtml(){ return `<div class="aform" style="margin-top:26px"><div class="adm-h" style="margin-top:0">パスワードの変更</div>
-    <div class="fld"><label class="lb">新しいパスワード（8文字以上）</label><input type="password" id="pwNew" autocomplete="new-password" style="width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit"></div>
-    <div class="fld"><label class="lb">もう一度入力</label><input type="password" id="pwNew2" autocomplete="new-password" style="width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit"></div>
-    <button class="btn-main" type="button" id="pwSave">パスワードを変更する</button><div class="adm-msg" id="pwMsg"></div></div>`; }
 function admRender(){
   if(TEXTS[adm.page]) return admRenderText();
-  if(adm.page==='video') return admRenderVideo();
   const P=PAGES[adm.page];
   if(!P.kinds.includes(adm.kind)) adm.kind=P.kinds[0];
   const items=ITEMS||[];
   let listHtml='';
   if(adm.page==='daily'){
-    const flagged=items.filter(i=>i.page!=='daily'&&i.daily), own=items.filter(i=>i.page==='daily');
-    listHtml=`<div class="adm-h">①②④で「毎日続けられる」にチェックしたもの</div>${admRows(flagged,{src:true,unflag:true})}
-      <div class="adm-h" style="margin-top:18px">③に直接つくったもの</div>${admRows(own,{})}`;
+    const videos=items.filter(i=>i.kind==='video');
+    const flagged=items.filter(i=>i.kind!=='video'&&i.page!=='daily'&&i.daily), own=items.filter(i=>i.kind!=='video'&&i.page==='daily');
+    listHtml=`<div class="adm-h">動画の掲載先を編集（登録済みのすべての動画）</div>${admVideoRows(videos)}
+      <div class="adm-h" style="margin-top:22px">資料：①②④で「毎日続けられる」にチェックしたもの</div>${admRows(flagged,{src:true,unflag:true})}
+      <div class="adm-h" style="margin-top:18px">③に直接つくった資料</div>${admRows(own,{})}`;
   }else{
     const list=items.filter(i=>i.page===adm.page&&(!P.cats||(adm.cat==='頭・首'?['頭','首','頭・首'].includes(i.category):i.category===adm.cat))&&(adm.page!=='purpose'||(i.purpose_type||'strength')===adm.purposeType));
     listHtml=`<div class="adm-h">${P.cats?esc(adm.cat)+' の':''}登録ずみ（${list.length}件）</div>${admRows(list,{daily:P.daily})}`;
@@ -1496,50 +1046,16 @@ function admRender(){
     ${P.daily?`<div class="fld"><label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><input type="checkbox" id="fDaily" ${adm.dailyChk?'checked':''}>「毎日続けられる」にも載せる（③に表示）</label></div>`:''}
     <button class="btn-main" type="button" id="fSave" ${adm.busy?'disabled':''}>${adm.busy?'保存中…':'保存する'}</button>
     <div class="adm-msg ${adm.msg?(adm.msgOk?'ok':'ng'):''}" id="fMsg">${esc(adm.msg)}</div></div>`;
-  const memo=admMemoHtml();
-  const pwCard=admPwHtml();
+  const memo=`<div class="aform" style="margin-top:26px"><div class="adm-h" style="margin-top:0">接続テスト（メモを保存）</div>
+    <div class="memo-row"><input type="text" id="memoInput" placeholder="保存したい文字" maxlength="500" autocomplete="off"><button type="button" id="memoSave">保存する</button></div><div class="memo-msg" id="memoMsg"></div></div>`;
+  const pwCard=`<div class="aform" style="margin-top:26px"><div class="adm-h" style="margin-top:0">パスワードの変更</div>
+    <div class="fld"><label class="lb">新しいパスワード（8文字以上）</label><input type="password" id="pwNew" autocomplete="new-password" style="width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit"></div>
+    <div class="fld"><label class="lb">もう一度入力</label><input type="password" id="pwNew2" autocomplete="new-password" style="width:100%;font-size:15px;padding:11px 12px;border:1.5px solid #d9cfbd;border-radius:10px;font-family:inherit"></div>
+    <button class="btn-main" type="button" id="pwSave">パスワードを変更する</button><div class="adm-msg" id="pwMsg"></div></div>`;
   $('#admBox').innerHTML=`<div class="adm-hd"><b>管理画面</b><button type="button" id="admLogout">ログアウト</button><button type="button" id="admClose">閉じる</button></div>
     <div class="adm-tabs">${admTabsHtml()}</div>
-    <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}<div class="adm-grid"><div class="adm-main">${chips}${listHtml}${adm.page==='purpose'?admShiryoHtml():''}</div><div class="adm-side">${form}${pwCard}${memo}${diagCard()}</div></div></div>`;
+    <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}<div class="adm-grid"><div class="adm-main">${chips}${listHtml}</div><div class="adm-side">${form}${pwCard}${memo}${diagCard()}</div></div></div>`;
   admBind();
-  if(adm.page==='purpose') admBindShiryo();
-}
-
-/* ---- 管理画面：トップ「自主トレ（資料）」の写真 ---- */
-function admShiryoHtml(){
-  const m=adm.smsg&&Date.now()-adm.smsg.ts<12000?`<div class="adm-msg ${adm.smsg.ok?'ok':'ng'}" style="max-width:780px">${esc(adm.smsg.text)}</div>`:'';
-  return `<div class="adm-h" style="margin-top:30px;max-width:780px">トップページ「自主トレ（資料）」の写真</div>
-    <div class="hint" style="max-width:780px;margin-bottom:10px;font-size:12px;line-height:1.7;color:var(--ink2)">トップでは、下の6枚が「横3列×縦2列」で並び、写真の上にタイトルが入ります。タイトルと資料の件数は、上で登録した内容から自動で決まります。写真だけ、ここで入れ替えられます。</div>
-    <div class="shadm">${SHIRYO.map(S=>{ const img=shiryoImg(S), r=shiryoRow(S.key), n=shiryoCount(S);
-      return `<div class="shadm-it" style="--c:${S.color}"><div class="shadm-ph">${img?`<img alt="" src="${esc(img)}">`:'<i>写真なし</i>'}<b>${esc(S.title)}</b></div>
-      <div class="shadm-m">${esc(S.tag)}・資料 ${n}件</div>
-      <label class="btn-sub">${img?'写真を変更':'写真を追加'}<input type="file" accept="image/*" data-shfile="${S.key}" hidden></label>${r&&r.image_url?`<button class="btn-sub" type="button" data-shreset="${S.key}">もとに戻す</button>`:''}</div>`; }).join('')}</div>${m}`;
-}
-async function admShiryoDo(fn,okText){
-  try{ await fn(); await loadItems(true); renderShiryo(); adm.smsg={ok:true,text:okText,ts:Date.now()}; }
-  catch(e){ adm.smsg={ok:false,text:'できませんでした：'+((e&&e.message)||e),ts:Date.now()}; }
-  admRender();
-}
-function admBindShiryo(){
-  const box=$('#admBox'), tb=()=>getSb().from(CONFIG.ITEMS_TABLE);
-  $$('[data-shfile]',box).forEach(inp=>inp.onchange=()=>{
-    const f=inp.files[0]; if(!f) return; const S=SHIRYO.find(x=>x.key===inp.dataset.shfile);
-    admShiryoDo(async()=>{
-      const {blob}=await compressImage(f,900,0.8);
-      const url=await uploadFile('img',blob,'jpg','image/jpeg'), row=shiryoRow(S.key);
-      let r; if(row) r=await tb().update({image_url:url}).eq('id',row.id);
-      else r=await tb().insert({page:'shiryo',kind:'text',category:S.key,title:S.title,image_url:url,sort_order:SHIRYO.indexOf(S)+1,daily:false});
-      if(r&&r.error){ try{ await getSb().storage.from(CONFIG.BUCKET).remove([storagePath(url)]); }catch(_){} throw r.error; }
-      if(row&&row.image_url){ const p=storagePath(row.image_url); if(p){ try{ await getSb().storage.from(CONFIG.BUCKET).remove([p]); }catch(_){} } }
-    },'「'+S.title+'」の写真を変更しました。トップに反映されます。');
-  });
-  $$('[data-shreset]',box).forEach(b=>b.onclick=()=>{
-    const S=SHIRYO.find(x=>x.key===b.dataset.shreset), row=shiryoRow(S.key); if(!row||!confirm('「'+S.title+'」の写真を、もとの写真に戻しますか？')) return;
-    admShiryoDo(async()=>{
-      const r=await tb().delete().eq('id',row.id); if(r&&r.error) throw r.error;
-      const p=storagePath(row.image_url); if(p){ try{ await getSb().storage.from(CONFIG.BUCKET).remove([p]); }catch(_){} }
-    },'もとの写真に戻しました。');
-  });
 }
 function admBind(){
   const box=$('#admBox');
@@ -1564,6 +1080,21 @@ function admBind(){
   // 行の操作
   $$('[data-daily]',box).forEach(c=>c.onchange=()=>admDo(()=>getSb().from(CONFIG.ITEMS_TABLE).update({daily:c.checked}).eq('id',+c.dataset.daily),'更新しました'));
   $$('[data-unflag]',box).forEach(b=>b.onclick=()=>admDo(()=>getSb().from(CONFIG.ITEMS_TABLE).update({daily:false}).eq('id',+b.dataset.unflag),'③から外しました'));
+  $$('[data-vedit]',box).forEach(b=>b.onclick=()=>{ adm.videoEditId=+b.dataset.vedit; admRender(); });
+  $$('[data-vedit-cancel]',box).forEach(b=>b.onclick=()=>{ adm.videoEditId=null; admRender(); });
+  $$('[data-vtype]',box).forEach(sel=>sel.onchange=()=>{
+    const id=+sel.dataset.vtype, cat=$(`[data-vcat="${id}"]`); if(!cat)return;
+    const vals=sel.value==='sports'?SPORTS:CATS.map(c=>c.name); cat.innerHTML=vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  });
+  $$('[data-vsave]',box).forEach(b=>b.onclick=()=>{
+    const id=+b.dataset.vsave, it=ITEMS.find(x=>x.id===id); if(!it)return;
+    const flag=k=>!!$(`[data-vflag="${k}"][data-id="${id}"]`)?.checked;
+    const purposeType=$(`[data-vtype="${id}"]`)?.value||'strength';
+    const purposeCategory=$(`[data-vcat="${id}"]`)?.value||'頭・首';
+    const state={purpose:flag('purpose'),video:flag('video'),daily:flag('daily'),purposeType,purposeCategory};
+    admDo(()=>getSb().from(CONFIG.ITEMS_TABLE).update({daily:state.daily,body:videoBodyWithDisplay(it,state)}).eq('id',id),'掲載先を更新しました').then(()=>{adm.videoEditId=null; admRender();});
+  });
+
   $$('[data-rename]',box).forEach(b=>b.onclick=()=>{
     const it=ITEMS.find(x=>x.id===+b.dataset.rename); const t=prompt('新しいタイトル',it.title);
     if(t&&t.trim()) admDo(()=>getSb().from(CONFIG.ITEMS_TABLE).update({title:t.trim().slice(0,80)}).eq('id',it.id),'タイトルを変更しました');
@@ -1596,8 +1127,7 @@ function admRenderText(){
     <div class="adm-tabs">${admTabsHtml()}</div>
     <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}
       <div class="adm-note">${T.no} ${T.label}は、最大3つまで登録できます。${adm.page==='faq'?'保存した質問が、トップページの「よくある質問」に、そのまま表示されます。':'保存したコラムが、トップページの「コラム」に表示されます。'}（空にして保存するとその枠は表示されません）</div>
-      ${adm.page==='column'?admMoveHtml():''}
-      <div class="tgrid">${cards}</div>${adm.page==='column'?admArchiveHtml():''}<div style="max-width:780px">${diagCard()}</div></div>`;
+      <div class="tgrid">${cards}</div><div style="max-width:780px">${diagCard()}</div></div>`;
   $('#admClose').onclick=closeAdmin;
   $('#admLogout').onclick=async()=>{ try{await getSb().auth.signOut();}catch(e){} adm.signed=false; admLoginView(); };
   $$('[data-tab]',$('#admBox')).forEach(b=>b.onclick=()=>{ adm.page=b.dataset.tab; if(PAGES[adm.page]) adm.kind=PAGES[adm.page].kinds[0]; adm.msg=''; adm.tmsg=null; adm.img=null; adm.title=''; adm.dailyChk=false; admRender(); });
@@ -1607,59 +1137,7 @@ function admRenderText(){
     $('.t-save',card).onclick=()=>admSaveText(n,$('.t-title',card).value,ta.value);
     const c=$('.t-clear',card); if(c) c.onclick=()=>{ if(confirm('この枠を消しますか？')) admSaveText(n,'',''); };
   });
-  if(adm.page==='column') admBindArchive();
   admBindDiag();
-}
-
-/* ---- 管理画面：コラム集 ---- */
-function admArchiveHtml(){
-  const bs=archBatches(), cur=textRows('column').length;
-  const am=adm.amsg&&Date.now()-adm.amsg.ts<12000?`<div class="adm-msg ${adm.amsg.ok?'ok':'ng'}">${esc(adm.amsg.text)}</div>`:'';
-  const item=it=> adm.archEdit===it.id
-    ? `<div class="carch" data-aid="${it.id}"><div class="fld"><label class="lb">タイトル</label><input type="text" class="a-title" maxlength="80" value="${esc(it.title)}"></div><div class="fld"><label class="lb">内容</label><textarea class="a-body" maxlength="2000">${esc(it.body||'')}</textarea></div><div class="cbtn"><button class="btn-main" type="button" data-asave="${it.id}">保存する</button><button class="btn-sub" type="button" data-acancel>キャンセル</button></div></div>`
-    : `<div class="carch" data-aid="${it.id}"><div class="ct">${esc(it.title)}</div><div class="cb">${esc(it.body||'')}</div><div class="cbtn"><button class="btn-sub" type="button" data-aedit="${it.id}">編集</button><span class="lbl">再表示：</span>${[1,2,3].map(n=>`<button class="btn-sub" type="button" data-arestore="${it.id}" data-slot="${n}">コラム${n}</button>`).join('')}<button class="btn-sub red" type="button" data-adel="${it.id}">削除</button></div></div>`;
-  return `<div class="adm-h" style="margin-top:28px;max-width:780px">コラム集（過去のコラム）</div>
-    <div style="max-width:780px">${am}
-    ${bs.length?bs.map(([k,rows])=>`<div class="hint" style="margin:14px 0 6px;font-weight:700">${k?esc(fmtBatch(k))+'に移動':'日付なし'}（${rows.length}件）</div>${rows.map(item).join('')}`).join(''):'<div class="empty-sub" style="padding:16px">まだありません。上の「コラム集に移動する」を押すと、いまのコラムがここに入ります。</div>'}</div>`;
-}
-function admMoveHtml(){
-  const cur=textRows('column').length;
-  return `<div class="cmove"><p>いま表示しているコラム（${cur}件）を、まとめてコラム集へ移します。移したあとは、3つの枠が白紙になり、新しいコラムを書けます。</p><button class="btn-main" type="button" id="colMove" ${cur?'':'disabled'}>コラム集に移動する</button></div>`;
-}
-async function admArchDo(fn,okText){
-  try{ const r=await fn(); if(r&&r.error) throw r.error; await loadItems(true); renderTexts(); adm.amsg={ok:true,text:okText,ts:Date.now()}; }
-  catch(e){ adm.amsg={ok:false,text:'できませんでした：'+((e&&e.message)||e),ts:Date.now()}; }
-  admRenderText();
-}
-function admBindArchive(){
-  const box=$('#admBox'), sb=()=>getSb().from(CONFIG.ITEMS_TABLE);
-  const mv=$('#colMove'); if(mv) mv.onclick=()=>{
-    const rows=textRows('column'); if(!rows.length) return;
-    if(!confirm('いまのコラム（'+rows.length+'件）をコラム集に移動します。\nトップのコラムは白紙になります。よろしいですか？')) return;
-    const now=new Date().toISOString();
-    admArchDo(()=>sb().update({page:'columnarch',category:now}).in('id',rows.map(r=>r.id)),'コラム集に移動しました。コラムの枠は白紙になりました。');
-  };
-  $$('[data-aedit]',box).forEach(b=>b.onclick=()=>{ adm.archEdit=+b.dataset.aedit; admRenderText(); });
-  $$('[data-acancel]',box).forEach(b=>b.onclick=()=>{ adm.archEdit=null; admRenderText(); });
-  $$('[data-asave]',box).forEach(b=>b.onclick=()=>{
-    const w=b.closest('.carch'), t=$('.a-title',w).value.trim(), body=$('.a-body',w).value.trim();
-    if(!t||!body){ adm.amsg={ok:false,text:'タイトルと内容の両方を入力してください。',ts:Date.now()}; admRenderText(); return; }
-    adm.archEdit=null;
-    admArchDo(()=>sb().update({title:t.slice(0,80),body}).eq('id',+b.dataset.asave),'コラム集のコラムを保存しました。');
-  });
-  $$('[data-adel]',box).forEach(b=>b.onclick=()=>{
-    const it=ITEMS.find(x=>x.id===+b.dataset.adel); if(!it||!confirm('「'+it.title+'」を、コラム集から削除しますか？')) return;
-    admArchDo(()=>sb().delete().eq('id',it.id),'削除しました。');
-  });
-  $$('[data-arestore]',box).forEach(b=>b.onclick=async()=>{
-    const it=ITEMS.find(x=>x.id===+b.dataset.arestore), n=+b.dataset.slot, occ=textRows('column').find(r=>r.sort_order===n);
-    if(!it) return;
-    if(occ&&!confirm('コラム'+n+'には、いま「'+occ.title+'」が表示されています。\nこれをコラム集に移して、入れ替えますか？')) return;
-    admArchDo(async()=>{
-      if(occ){ const r1=await sb().update({page:'columnarch',category:new Date().toISOString()}).eq('id',occ.id); if(r1&&r1.error) return r1; }
-      return sb().update({page:'column',category:null,sort_order:n}).eq('id',it.id);
-    },'コラム'+n+'に再表示しました。');
-  });
 }
 async function admSaveText(n,titleRaw,bodyRaw){
   const T=TEXTS[adm.page], title=titleRaw.trim(), body=bodyRaw.trim();
@@ -1711,7 +1189,6 @@ create table if not exists tore_items (
   created_at timestamptz not null default now()
 );
 alter table tore_items add column if not exists body text;
-alter table tore_items add column if not exists purpose_type text;
 alter table tore_items enable row level security;
 
 drop policy if exists "誰でも見られる" on tore_items;
@@ -1813,158 +1290,6 @@ async function admDo(fn,okMsg){
   catch(e){ adm.msg='できませんでした：'+((e&&e.message)||e); adm.msgOk=false; }
   admRender();
 }
-
-/* ---- 管理画面：②動画でわかる（3つのシリーズ） ---- */
-const LEGACY_PART={'頭・首':'上半身','頭':'上半身','首':'上半身','上肢':'上半身','体幹・腰':'体幹','下肢':'下半身'};
-function admKeepVForm(){ const t=$('#fTitle'); if(t) adm.title=t.value; const u=$('#fUrl'); if(u) adm.url=u.value; const d=$('#fDaily'); if(d) adm.dailyChk=d.checked; const f=$('#fTop'); if(f) adm.vtop=f.checked; }
-async function admSetVsec(n,p){
-  const sb=getSb(), TB=CONFIG.ITEMS_TABLE, row=vsecRow(n), patch={};
-  if(p.featId!==undefined) patch.category=p.featId==null?null:String(p.featId);
-  if(p.desc!==undefined) patch.body=p.desc;
-  if(row) return sb.from(TB).update(patch).eq('id',row.id);
-  return sb.from(TB).insert({page:'vsec',kind:'text',title:VSEC[n-1].label,category:patch.category||null,body:patch.body||null,sort_order:n,daily:false});
-}
-function admVRows(arr,feat,showMeta){
-  if(!arr.length) return '<div class="empty-sub" style="padding:16px">まだありません</div>';
-  return arr.map(it=>{
-    const th=itemThumb(it), isF=feat&&feat.id===it.id;
-    const meta=showMeta?'・'+(it.purpose_type==='stretch'?'ストレッチ':'筋トレ')+'・'+esc(it.category||''):'';
-    return `<div class="arow">${th?`<img alt="" src="${esc(th)}">`:`<div class="ph">動画</div>`}
-      <div class="nm"><b>${esc(it.title)}${isF?'<span class="vstar">★ トップに表示中</span>':''}</b><small>動画（YouTube）${meta}</small></div>
-      <label><input type="checkbox" data-daily="${it.id}" ${it.daily?'checked':''}>毎日続けられる</label>
-      <div class="acts">${isF?'':`<button class="btn-sub" type="button" data-vfeat="${it.id}">トップに表示</button>`}<button class="btn-sub" type="button" data-rename="${it.id}">題名を変更</button><button class="btn-sub red" type="button" data-del="${it.id}">削除</button></div></div>`;
-  }).join('');
-}
-function admRenderVideo(){
-  const n=adm.vsec, S=VSEC[n-1], list=secVideos(n), feat=vsecFeatured(n), fr=vsecRow(n);
-  const savedOk=!!(fr&&fr.category&&list.some(i=>String(i.id)===String(fr.category)));
-  const tabs=`<div class="vstab">${VSEC.map(x=>`<button type="button" data-vs="${x.n}" class="${n===x.n?'on':''}" style="--c:${x.color}">${x.no} ${esc(x.label)}<br><small style="font-weight:400">${secVideos(x.n).length}本</small></button>`).join('')}</div>`;
-  const opts=`<option value="">おまかせ（いちばん上の動画）</option>`+list.filter(i=>ytId(i.video_url)).map(it=>`<option value="${it.id}" ${savedOk&&String(fr.category)===String(it.id)?'selected':''}>${esc(it.title)}${n===3?'（'+esc(it.category||'')+'・'+(it.purpose_type==='stretch'?'ストレッチ':'筋トレ')+'）':''}</option>`).join('');
-  const cm=adm.cmsg&&adm.cmsg.n===n?`<div class="adm-msg ${adm.cmsg.ok?'ok':'ng'}">${esc(adm.cmsg.text)}</div>`:'<div class="adm-msg"></div>';
-  const desc=fr&&fr.body?fr.body:S.def;
-  const cfg=`<div class="vcfg"><div class="adm-h" style="margin-top:0">トップページに表示する内容（${S.no} ${esc(S.label)}）</div>
-    <div class="hint" style="margin-bottom:12px">トップの「動画で学ぶ」では、${n===2?'<b>左に説明文・右に動画</b>':'<b>左に動画・右に説明文</b>'}で表示され、その下に「他の動画もみる」ボタンが付きます。</div>
-    <div class="vcp">${feat&&itemThumb(feat)?`<img alt="" src="${esc(itemThumb(feat))}">`:''}<div><div style="font-size:12px;color:var(--ink2)">いまトップに出ている動画</div><b>${feat?esc(feat.title):'（動画が未登録です。下から追加してください）'}</b></div></div>
-    <div class="fld"><label class="lb">トップに表示する動画（1つだけ選びます）</label><select id="vFeat">${opts}</select></div>
-    <div class="fld"><label class="lb">説明文</label><textarea id="vDesc" maxlength="300">${esc(desc)}</textarea><div class="cnt"><span id="vCnt">${desc.length}</span> / 300</div></div>
-    <button class="btn-main" type="button" id="vCfgSave">この内容で保存する</button>${cm}</div>`;
-  // 登録ずみの動画
-  let listHtml;
-  if(n===3){
-    const partList=list.filter(i=>i.category===adm.vpart);
-    const chips=`<div class="chips">${VPARTS.map(p=>`<button type="button" data-vpartchip="${p}" class="${adm.vpart===p?'on':''}" style="--c:#3dbb6d">${p}（${list.filter(i=>i.category===p).length}）</button>`).join('')}</div>`;
-    listHtml=chips+VGENRES.map(g=>{ const a=partList.filter(i=>i.purpose_type===g.key); return `<div class="adm-h">${esc(adm.vpart)}・${g.label}（${a.length}件）</div>${admVRows(a,feat,false)}`; }).join('');
-  }else{
-    listHtml=`<div class="adm-h">登録ずみ（${list.length}件）</div>${admVRows(list,feat,false)}`;
-  }
-  // 以前の分け方（部位ごと）で登録した動画
-  const old=legacyVideos();
-  const oldHtml=old.length?`<div class="adm-h" style="margin-top:22px">分類がまだの動画（${old.length}件）</div><div class="adm-note" style="margin-bottom:8px">以前の分け方で登録した動画です。右の「分類する」で移すと、トップと一覧に表示されます。</div>`+old.map(it=>{
-    const th=itemThumb(it);
-    return `<div class="arow">${th?`<img alt="" src="${esc(th)}">`:`<div class="ph">動画</div>`}
-      <div class="nm"><b>${esc(it.title)}</b><small>動画（YouTube）${it.category?'・'+esc(it.category):''}</small></div>
-      <select data-vmove="${it.id}"><option value="">分類する…</option><option value="1">① 毎日続けられるシリーズ</option><option value="2">② 10秒だけ運動</option><option value="3:stretch">③ ストレッチ</option><option value="3:strength">③ 筋トレ</option></select>
-      <div class="acts"><button class="btn-sub" type="button" data-rename="${it.id}">題名を変更</button><button class="btn-sub red" type="button" data-del="${it.id}">削除</button></div></div>`;
-  }).join(''):'';
-  const form=`<div class="aform"><div class="adm-h" style="margin-top:0">動画を追加する（${S.no} ${esc(S.label)}）</div>
-    ${n===3?`<div class="fld"><label class="lb">部位</label><select id="fPart">${VPARTS.map(p=>`<option ${adm.vpart===p?'selected':''}>${p}</option>`).join('')}</select></div>
-    <div class="fld"><label class="lb">ジャンル</label><div class="radio">${VGENRES.map(g=>`<label><input type="radio" name="vgenre" value="${g.key}" ${adm.vgenre===g.key?'checked':''}>${g.label}</label>`).join('')}</div></div>`:''}
-    <div class="fld"><label class="lb">タイトル（自由に書けます）</label><input type="text" id="fTitle" maxlength="80" placeholder="例：椅子に座ってできる肩まわし" value="${esc(adm.title)}"></div>
-    <div class="fld"><label class="lb">YouTubeのURL（限定公開でOK）</label><input type="url" id="fUrl" placeholder="https://youtu.be/xxxxxxxxxxx" value="${esc(adm.url)}"></div>
-    <div class="fld"><label class="lb">画像（なければ、YouTubeの画像を自動で使います）</label><input type="file" id="fImg" accept="image/*"><div class="hint">長いほうを640px以下・JPEGに小さくして保存します。</div><div class="prev" id="fPrev"></div></div>
-    <div class="fld"><label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><input type="checkbox" id="fTop" ${adm.vtop?'checked':''}>保存したら、トップに表示する動画にする</label></div>
-    <div class="fld"><label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><input type="checkbox" id="fDaily" ${adm.dailyChk?'checked':''}>「毎日続けられる」ページにも載せる</label></div>
-    <button class="btn-main" type="button" id="fSave" ${adm.busy?'disabled':''}>${adm.busy?'保存中…':'保存する'}</button>
-    <div class="adm-msg ${adm.msg?(adm.msgOk?'ok':'ng'):''}" id="fMsg">${esc(adm.msg)}</div></div>`;
-  $('#admBox').innerHTML=`<div class="adm-hd"><b>管理画面</b><button type="button" id="admLogout">ログアウト</button><button type="button" id="admClose">閉じる</button></div>
-    <div class="adm-tabs">${admTabsHtml()}</div>
-    <div class="adm-body">${ITEMS_ERR?`<div class="adm-note">データを読み込めませんでした：${esc(ITEMS_ERR)}</div>`:''}
-      <div class="adm-grid"><div class="adm-main">${tabs}${cfg}${listHtml}${oldHtml}</div><div class="adm-side">${form}${admPwHtml()}${admMemoHtml()}${diagCard()}</div></div></div>`;
-  admBindVideo();
-}
-function admBindVideo(){
-  const box=$('#admBox'), n=adm.vsec;
-  $('#admClose').onclick=closeAdmin;
-  const pwb=$('#pwSave'); if(pwb) pwb.onclick=admChangePw;
-  $('#admLogout').onclick=async()=>{ try{await getSb().auth.signOut();}catch(e){} adm.signed=false; admLoginView(); };
-  $$('[data-tab]',box).forEach(b=>b.onclick=()=>{ adm.page=b.dataset.tab; if(PAGES[adm.page]) adm.kind=PAGES[adm.page].kinds[0]; if(adm.page==='purpose'){ adm.purposeType='strength'; adm.cat='頭・首'; } adm.tmsg=null; adm.msg=''; adm.img=null; adm.imgInfo=''; adm.title=''; adm.url=''; adm.dailyChk=false; adm.vtop=false; admRender(); });
-  $$('[data-vs]',box).forEach(b=>b.onclick=()=>{ adm.vsec=+b.dataset.vs; adm.msg=''; adm.cmsg=null; adm.title=''; adm.url=''; adm.img=null; adm.dailyChk=false; adm.vtop=false; admRender(); });
-  $$('[data-vpartchip]',box).forEach(b=>b.onclick=()=>{ admKeepVForm(); adm.vpart=b.dataset.vpartchip; adm.msg=''; admRender(); });
-  const fp=$('#fPart'); if(fp) fp.onchange=()=>{ admKeepVForm(); adm.vpart=fp.value; admRender(); };
-  $$('input[name=vgenre]',box).forEach(r=>r.onchange=()=>{ adm.vgenre=r.value; });
-  const vd=$('#vDesc'); if(vd) vd.addEventListener('input',()=>{ $('#vCnt').textContent=vd.value.length; });
-  $('#vCfgSave').onclick=async()=>{
-    const featV=$('#vFeat').value, desc=$('#vDesc').value.trim().slice(0,300);
-    try{
-      const r=await admSetVsec(n,{featId:featV?+featV:null,desc}); if(r&&r.error) throw r.error;
-      await loadItems(true); adm.cmsg={n,ok:true,text:'保存しました。トップページに反映されます。'};
-    }catch(e){ adm.cmsg={n,ok:false,text:'保存できませんでした：'+((e&&e.message)||e)}; }
-    admRender();
-  };
-  $('#fImg').onchange=async e=>{
-    const f=e.target.files[0]; adm.img=null; $('#fPrev').innerHTML='';
-    if(!f)return;
-    try{ const r=await compressImage(f); adm.img=r; const u=URL.createObjectURL(r.blob);
-      $('#fPrev').innerHTML=`<img alt="" src="${u}"><span>${r.w}×${r.h}px・${Math.round(r.blob.size/1024)}KB（元：${Math.round(f.size/1024)}KB）</span>`;
-    }catch(err){ $('#fPrev').textContent=err.message; }
-  };
-  $('#fSave').onclick=admSaveVideo;
-  const TB=()=>getSb().from(CONFIG.ITEMS_TABLE);
-  $$('[data-daily]',box).forEach(c=>c.onchange=()=>admDo(()=>TB().update({daily:c.checked}).eq('id',+c.dataset.daily),'更新しました'));
-  $$('[data-vfeat]',box).forEach(b=>b.onclick=()=>admDo(()=>admSetVsec(n,{featId:+b.dataset.vfeat}),'トップに表示する動画を変更しました'));
-  $$('[data-vmove]',box).forEach(sel=>sel.onchange=()=>{
-    if(!sel.value) return;
-    const it=ITEMS.find(x=>x.id===+sel.dataset.vmove), [sn,g]=sel.value.split(':'), N=+sn;
-    admDo(()=>TB().update({purpose_type:vTypeOf(N,g),category:N===3?(LEGACY_PART[it.category]||'上半身'):null}).eq('id',it.id),'分類しました');
-  });
-  $$('[data-rename]',box).forEach(b=>b.onclick=()=>{
-    const it=ITEMS.find(x=>x.id===+b.dataset.rename); const t=prompt('新しいタイトル',it.title);
-    if(t&&t.trim()) admDo(()=>TB().update({title:t.trim().slice(0,80)}).eq('id',it.id),'タイトルを変更しました');
-  });
-  $$('[data-del]',box).forEach(b=>b.onclick=()=>{
-    const it=ITEMS.find(x=>x.id===+b.dataset.del); if(!confirm('「'+it.title+'」を削除しますか？'))return;
-    admDo(async()=>{
-      const paths=[storagePath(it.image_url),storagePath(it.pdf_url)].filter(Boolean);
-      if(paths.length){ try{ await getSb().storage.from(CONFIG.BUCKET).remove(paths); }catch(e){} }
-      return TB().delete().eq('id',it.id);
-    },'削除しました');
-  });
-  admBindDiag();
-  const ms=$('#memoSave'); if(ms){ ms.onclick=saveMemo; $('#memoInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); saveMemo(); } }); }
-}
-async function admSaveVideo(){
-  const n=adm.vsec, msg=$('#fMsg'), btn=$('#fSave');
-  const title=$('#fTitle').value.trim(), url=$('#fUrl').value.trim();
-  const fail=m=>{ msg.className='adm-msg ng'; msg.textContent=m; };
-  if(!title) return fail('タイトルを入力してください。');
-  if(!ytId(url)) return fail('YouTubeのURLを入力してください。（例：https://youtu.be/xxxxxxxxxxx）');
-  const part=n===3?$('#fPart').value:null;
-  const genre=n===3?((document.querySelector('input[name=vgenre]:checked')||{}).value||'stretch'):null;
-  const toTop=$('#fTop').checked, daily=$('#fDaily').checked;
-  btn.disabled=true; btn.textContent='保存中…'; msg.className='adm-msg'; msg.textContent='保存しています…';
-  const uploaded=[]; let newId=null;
-  try{
-    let image_url=null;
-    if(adm.img){ image_url=await uploadFile('img',adm.img.blob,'jpg','image/jpeg'); uploaded.push(image_url); }
-    const row={page:'video',category:part,purpose_type:vTypeOf(n,genre),kind:'video',title,image_url,pdf_url:null,video_url:url,daily:!!daily};
-    const {data,error}=await getSb().from(CONFIG.ITEMS_TABLE).insert(row).select('id').single();
-    if(error) throw error;
-    newId=data&&data.id;
-  }catch(e){
-    const paths=uploaded.map(storagePath).filter(Boolean);
-    if(paths.length){ try{ await getSb().storage.from(CONFIG.BUCKET).remove(paths); }catch(_){} }
-    btn.disabled=false; btn.textContent='保存する';
-    return fail('保存できませんでした：'+((e&&e.message)||e));
-  }
-  let note='保存しました';
-  if(toTop&&newId){
-    try{ const r=await admSetVsec(n,{featId:newId}); if(r&&r.error) throw r.error; note='保存しました（トップに表示する動画にしました）'; }
-    catch(e){ note='動画は保存しましたが、トップ表示の設定はできませんでした：'+((e&&e.message)||e); }
-  }
-  if(n===3){ adm.vpart=part; adm.vgenre=genre; }
-  adm.img=null; adm.title=''; adm.url=''; adm.dailyChk=false; adm.vtop=false; adm.msg=note; adm.msgOk=true;
-  await loadItems(true); admRender();
-}
 async function admSave(){
   const P=PAGES[adm.page], msg=$('#fMsg'), btn=$('#fSave');
   const title=$('#fTitle').value.trim();
@@ -2019,32 +1344,30 @@ $('#burger').addEventListener('click',()=>$('#nav').classList.toggle('open'));
 function markActive(id){
   $$('#nav a, #tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
 }
-$$('#nav a, #tabbar a, .logo, .cta, .btn-green, .btn-white').forEach(a=>a.addEventListener('click',e=>{
+$$('#nav a, #tabbar a, .cta, .btn-green, .btn-white').forEach(a=>a.addEventListener('click',e=>{
   const id=(a.getAttribute('href')||'').slice(1);
   const el=id&&document.getElementById(id);
-  if(!el) return;
-  e.preventDefault(); $('#nav').classList.remove('open');
-  const go=()=>{ el.scrollIntoView({behavior:'smooth',block:'start'}); markActive(id); };
-  // 一覧ページ（資料・動画など）を開いているときは、先にトップへ戻してからスクロールする
-  if($('#frame').classList.contains('sub')){ closeModal(); closePage(); setTimeout(go,60); }
-  else go();
+  if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); markActive(id); $('#nav').classList.remove('open'); }
 }));
 const ids=['home','training','videos','column','faq'];
 function onScroll(){
-  if($('#frame').classList.contains('sub')) return;   // 一覧ページを開いている間は、メニューの選択表示を動かさない
   const inFrame=document.body.dataset.view==='sp'&&window.innerWidth>760;
   const base=inFrame?$('#frame').getBoundingClientRect().top:0;
   let cur2='home';
   ids.forEach(id=>{ const el=document.getElementById(id); if(!el)return;
     if(el.getBoundingClientRect().top-base<140)cur2=id; });
-  // いちばん下までスクロールしたら「よくある質問」を選択中にする
-  const fr=$('#frame'), inF=document.body.dataset.view==='sp'&&window.innerWidth>760;
-  const atEnd=inF ? fr.scrollTop+fr.clientHeight>=fr.scrollHeight-4 : window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4;
-  if(atEnd) cur2='faq';
   markActive(cur2);
 }
 window.addEventListener('scroll',onScroll,{passive:true});
 $('#frame').addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- ページ更新時はトップページの先頭から表示 ---------- */
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+window.addEventListener('pageshow',()=>{
+  window.scrollTo(0,0);
+  const frame=$('#frame');
+  if(frame) frame.scrollTop=0;
+});
 </script>
 </body>
 </html>
