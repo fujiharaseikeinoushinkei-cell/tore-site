@@ -1499,7 +1499,7 @@ async function openPage(key,opt){
   box.innerHTML=`<div class="sub-top"><button class="sub-back" type="button" id="subBack">← ホームへもどる</button><h2>${P.no} ${P.label}</h2></div><p class="sub-lead">${P.lead}</p>${body}`;
   $('#subBack').onclick=closePage;
 }
-function closePage(){ setTimeout(()=>{ try{fitCols()}catch(e){} },80); $('#frame').classList.remove('sub'); $('#frame').scrollTop=0; window.scrollTo(0,0); }
+function closePage(){ tpView='select'; renderTrainingCards(); setTimeout(()=>{ try{fitCols()}catch(e){} },80); $('#frame').classList.remove('sub'); $('#frame').scrollTop=0; window.scrollTo(0,0); }
 $$('.feat[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 
 /* ---- 管理画面 ---- */
